@@ -1,587 +1,1112 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="uz" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>汉语语法交互学习应用 (Xitoy tili grammatikasi)</title>
-    
-    <!-- Tailwind CSS -->
+    <title>HSK 4 - Lesson 7: 最好的医生是自己</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- React & ReactDOM -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    
-    <!-- Babel for JSX -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-    <style>
-        /* Custom animations */
-        @keyframes dash {
-            to {
-                stroke-dashoffset: -20;
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        slateDark: '#0b132b',
+                        cardDark: '#1c2541',
+                        accentGold: '#f59e0b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                        cn: ['Noto Sans SC', 'sans-serif']
+                    }
+                }
             }
         }
-        .animate-dash {
-            animation: dash 1s linear infinite;
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0b132b 0%, #1c2541 50%, #0f172a 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .glass-panel {
+            background: rgba(28, 37, 65, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-    <div id="root"></div>
+<body class="flex flex-col min-h-screen text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
+    <!-- HEADER WITH SUBTITLE -->
+    <header class="w-full glass-panel sticky top-0 z-50 border-b border-slate-700/50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-gradient-to-tr from-brand-600 to-emerald-400 rounded-xl shadow-lg shadow-brand-500/20">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-200 to-amber-300 font-cn">
+                        HSK 4 - 7-Dars: 最好的医生是自己
+                    </h1>
+                    <p class="text-xs sm:text-sm font-medium text-amber-400 tracking-wide mt-0.5">
+                        Dilfuza Kāng lǎo shī bilan xitoy tilini o'rganmiz
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2 text-xs text-slate-400 bg-slate-900/70 px-3 py-1.5 rounded-lg border border-slate-800 shadow-inner">
+                <svg class="w-4 h-4 text-brand-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                </svg>
+                <span>Xitoycha Talaffuz Mavjud (TTS)</span>
+            </div>
+        </div>
 
-        // --- Icons (SVG Components) ---
-        // 内置图标以确保无需外部依赖即可运行
-        const BookOpen = ({ size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        );
-        const CheckCircle = ({ size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        );
-        const XCircle = ({ size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-        );
-        const RefreshCw = ({ size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-        );
-        const Layout = ({ size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        );
-        const MousePointer2 = ({ size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="m12 6.5 7.6 12.3c.7 1.1-.3 2.5-1.6 2.2l-6-1.5-6 1.5c-1.3.3-2.3-1.1-1.6-2.2z"/></svg>
-        );
-        const GitMerge = ({ size = 24, className = "" }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
-        );
+        <!-- UZBEK NAVIGATION TABS -->
+        <nav class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 mt-2 overflow-x-auto scrollbar-none">
+            <div class="flex space-x-1 sm:space-x-2 pb-2 min-w-max" id="navTabs">
+                <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 flex items-center space-x-2">
+                    <span>🎴</span> <span>Lug'at Kartochkalari</span>
+                </button>
+                <button onclick="switchTab('vocabQuiz')" id="tab-vocabQuiz" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all duration-200 flex items-center space-x-2">
+                    <span>📝</span> <span>Lug'at Testi</span>
+                </button>
+                <button onclick="switchTab('dialogues')" id="tab-dialogues" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all duration-200 flex items-center space-x-2">
+                    <span>💬</span> <span>Muloqot</span>
+                </button>
+                <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all duration-200 flex items-center space-x-2">
+                    <span>📖</span> <span>Grammatika</span>
+                </button>
+                <button onclick="switchTab('grammarQuiz')" id="tab-grammarQuiz" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all duration-200 flex items-center space-x-2">
+                    <span>✍️</span> <span>Grammatika Testi</span>
+                </button>
+                <button onclick="switchTab('fillBlanks')" id="tab-fillBlanks" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-all duration-200 flex items-center space-x-2">
+                    <span>🧩</span> <span>So'zlarni To'ldirish</span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
-        // --- 数据与常量 (Data & Constants) ---
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- SECTION 1: LUG'AT KARTOCHKALARI (FLASHCARDS) -->
+        <section id="sec-flashcards" class="tab-content block">
+            <div class="max-w-xl mx-auto flex flex-col items-center">
+                
+                <!-- Controls Header -->
+                <div class="w-full flex justify-between items-center mb-4 px-2">
+                    <span id="fc-counter" class="text-sm font-semibold text-brand-400 bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">
+                        1 / 33
+                    </span>
+                    <div class="flex space-x-2">
+                        <button onclick="shuffleFlashcards()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded-lg border border-slate-700 transition flex items-center space-x-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            <span>Aralashtirish</span>
+                        </button>
+                    </div>
+                </div>
 
-        const GRAMMAR_TERMS = {
-            subject: { cn: "主语", uz: "Ega", color: "#3B82F6" }, // Blue
-            predicate: { cn: "谓语(动词)", uz: "Kesim (Fe'l)", color: "#EF4444" }, // Red
-            object: { cn: "宾语", uz: "To'ldiruvchi", color: "#10B981" }, // Green
-            particle: { cn: "助词(得)", uz: "Yordamchi (de)", color: "#94A3B8" }, // Gray - Structural particle
-            adverb: { cn: "副词(很/也)", uz: "Ravish", color: "#6366f1" }, // Indigo - Adverbs like hěn, yě
-            adjective: { cn: "形容词(补语)", uz: "Sifat (Holat)", color: "#F59E0B" }, // Yellow/Orange - Complement of degree
-            negative: { cn: "否定词(不)", uz: "Inkor (bu)", color: "#DC2626" }, // Dark Red
-            comparison: { cn: "介词(比)", uz: "Solishtirish (bi)", color: "#8B5CF6" } // Purple
+                <!-- Card container -->
+                <div class="w-full h-80 sm:h-96 perspective-1000 cursor-pointer group select-none" onclick="flipCard()">
+                    <div id="flashcard-inner" class="w-full h-full relative transform-style-3d shadow-2xl rounded-2xl">
+                        
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 w-full h-full glass-card rounded-2xl p-6 flex flex-col justify-between items-center backface-hidden border border-slate-700/60 hover:border-brand-500/50 transition shadow-lg">
+                            <div class="w-full flex justify-end">
+                                <button onclick="event.stopPropagation(); speakCurrentFc();" class="p-2.5 bg-brand-500/20 hover:bg-brand-500/40 text-brand-300 rounded-full transition transform hover:scale-110 shadow" title="Talaffuz">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="text-center my-auto">
+                                <h2 id="fc-hanzi" class="text-6xl sm:text-7xl font-bold text-white tracking-wide font-cn mb-3">
+                                    流血
+                                </h2>
+                                <p id="fc-pinyin" class="text-xl sm:text-2xl text-amber-400 font-medium">
+                                    liú xiě
+                                </p>
+                            </div>
+                            <!-- Prompt word removed completely -->
+                            <div class="w-full py-1"></div>
+                        </div>
+
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 w-full h-full glass-card rounded-2xl p-6 flex flex-col justify-center items-center backface-hidden rotate-y-180 border border-brand-500/40 bg-slate-900/95 shadow-xl">
+                            <div class="w-full text-center space-y-4">
+                                <span id="fc-pos" class="inline-block px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-semibold rounded-full border border-amber-500/20">
+                                    fe'l
+                                </span>
+                                
+                                <div class="space-y-3">
+                                    <div>
+                                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold block mb-0.5">O'zbekcha</span>
+                                        <p id="fc-uzb" class="text-xl font-bold text-emerald-400">qon chiqmoq, qon oqmoq</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold block mb-0.5">Русский</span>
+                                        <p id="fc-rus" class="text-base text-slate-200">кровоточить, идти (о крови)</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold block mb-0.5">English</span>
+                                        <p id="fc-eng" class="text-base text-slate-300">to bleed</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center justify-between w-full mt-6 px-4">
+                    <button onclick="prevFc()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl font-medium transition flex items-center space-x-2 border border-slate-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <span>Oldingisi</span>
+                    </button>
+                    <button onclick="speakCurrentFc()" class="px-4 py-2.5 bg-brand-600/30 hover:bg-brand-600/50 text-brand-300 rounded-xl transition border border-brand-500/40 flex items-center space-x-1.5 shadow">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                        <span class="text-xs font-semibold">Tinglash</span>
+                    </button>
+                    <button onclick="nextFc()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-medium transition flex items-center space-x-2 shadow-lg shadow-brand-600/30">
+                        <span>Keyingisi</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 2: LUG'AT TESTI (ALL 33 WORDS, UZBEK ONLY IN STEM & CHOICES) -->
+        <section id="sec-vocabQuiz" class="tab-content hidden max-w-2xl mx-auto">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-700/60">
+                
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-700/60">
+                    <div>
+                        <h2 class="text-xl font-bold text-emerald-400">Lug'at Testi (33 ta So'z)</h2>
+                        <p class="text-xs text-slate-400">Berilgan xitoycha so'zning o'zbekcha tarjimasini toping</p>
+                    </div>
+                    <span id="vq-score" class="text-sm font-semibold text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+                        Ball: 0 / 0
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="vq-progress-bar" class="bg-gradient-to-r from-brand-500 to-emerald-300 h-full transition-all duration-300" style="width: 3%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <span id="vq-question-idx">Savol 1 / 33</span>
+                        <span id="vq-percent">0%</span>
+                    </div>
+                </div>
+
+                <!-- Chinese Characters only stem -->
+                <div class="text-center py-6 bg-slate-900/70 rounded-xl border border-slate-800 mb-6 shadow-inner">
+                    <p class="text-xs text-slate-400 mb-1 font-medium">Ushbu so'zning o'zbekcha ma'nosi nima?</p>
+                    <h3 id="vq-hanzi-stem" class="text-5xl sm:text-6xl font-bold text-white tracking-wider font-cn my-2">
+                        咳嗽
+                    </h3>
+                </div>
+
+                <!-- Uzbek Choices -->
+                <div id="vq-options" class="grid grid-cols-1 gap-3 mb-6">
+                    <!-- Injected dynamically -->
+                </div>
+
+                <div class="flex justify-between items-center">
+                    <button onclick="speakVocabStem()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs flex items-center space-x-1.5 transition border border-slate-700">
+                        <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                        <span>Eshitish</span>
+                    </button>
+                    <button onclick="nextVocabQuestion()" id="vq-next-btn" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl text-sm transition shadow-lg shadow-brand-600/30 hidden">
+                        Keyingi Savol →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: MULOQOT (ALL 5 TEXTS WITH AUDIO & PINYIN & 3 LANGUAGES) -->
+        <section id="sec-dialogues" class="tab-content hidden max-w-4xl mx-auto space-y-6">
+            
+            <!-- Dialogue Tabs -->
+            <div class="flex space-x-2 overflow-x-auto pb-2 scrollbar-none">
+                <button onclick="selectDialogue(1)" id="dtab-1" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white transition min-w-max shadow-md">
+                    1. 天气和身体
+                </button>
+                <button onclick="selectDialogue(2)" id="dtab-2" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition min-w-max">
+                    2. 抽烟的事情
+                </button>
+                <button onclick="selectDialogue(3)" id="dtab-3" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition min-w-max">
+                    3. 电脑的影响
+                </button>
+                <button onclick="selectDialogue(4)" id="dtab-4" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition min-w-max">
+                    4. 短文: 健康与精神
+                </button>
+                <button onclick="selectDialogue(5)" id="dtab-5" class="dtab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition min-w-max">
+                    5. 短文: 最好的医生
+                </button>
+            </div>
+
+            <!-- Dialogue Content Card -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-700/60 shadow-xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-4 border-b border-slate-700/60">
+                    <div>
+                        <h2 id="dialogue-title-cn" class="text-xl font-bold text-white font-cn">小李和小林聊天气和身体情况</h2>
+                        <p id="dialogue-title-py" class="text-xs text-amber-400 mt-1">Xiǎo Lǐ hé Xiǎo Lín liáo tiānqì hé shēntǐ qíngkuàng</p>
+                    </div>
+                    <button onclick="readEntireDialogue()" class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-medium flex items-center space-x-2 shadow-lg shadow-emerald-900/40 transition transform active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Matnni To'liq Eshitish</span>
+                    </button>
+                </div>
+
+                <div id="dialogue-lines-container" class="space-y-6">
+                    <!-- Dialogue Lines Injected Dynamically -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 4: GRAMMATIKA (RULES & EXAMPLES WITH PINYIN & UZB/RUS/ENG) -->
+        <section id="sec-grammar" class="tab-content hidden max-w-4xl mx-auto space-y-6">
+            
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-700/60 shadow-xl">
+                <h2 class="text-2xl font-bold text-emerald-400 mb-2">Grammatika Qoidalari va Tushuntirishlar</h2>
+                <p class="text-sm text-slate-400 mb-6">HSK 4 7-Dars grammatik ibora va birikmalari</p>
+
+                <div class="space-y-8" id="grammar-cards-container">
+                    <!-- Grammar points injected dynamically -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 5: GRAMMATIKA TESTI (15 CHINESE ONLY QUESTIONS) -->
+        <section id="sec-grammarQuiz" class="tab-content hidden max-w-2xl mx-auto">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-700/60">
+                
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-700/60">
+                    <div>
+                        <h2 class="text-xl font-bold text-emerald-400">语法测试 (Grammatika Testi)</h2>
+                        <p class="text-xs text-slate-400">15 ta grammatik savol (Faqat xitoy tilida)</p>
+                    </div>
+                    <span id="gq-score" class="text-sm font-semibold text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+                        Ball: 0 / 0
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="gq-progress-bar" class="bg-gradient-to-r from-brand-500 to-emerald-300 h-full transition-all duration-300" style="width: 6.6%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <span id="gq-question-idx">Savol 1 / 15</span>
+                        <span id="gq-percent">0%</span>
+                    </div>
+                </div>
+
+                <!-- Pure Chinese Stem -->
+                <div class="p-6 bg-slate-900/80 rounded-xl border border-slate-800 mb-6 text-center shadow-inner">
+                    <h3 id="gq-stem" class="text-lg sm:text-xl font-medium text-white font-cn leading-relaxed">
+                        机场通知飞机晚点一个小时，估计他下午六点_____到上海。
+                    </h3>
+                </div>
+
+                <!-- Pure Chinese Options -->
+                <div id="gq-options" class="grid grid-cols-1 gap-3 mb-6">
+                    <!-- Injected dynamically -->
+                </div>
+
+                <div id="gq-explanation" class="hidden mb-6 p-4 rounded-xl bg-slate-900/95 border border-slate-700 text-xs sm:text-sm text-slate-300 shadow">
+                    <!-- Explanation -->
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="nextGrammarQuestion()" id="gq-next-btn" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl text-sm transition shadow-lg shadow-brand-600/30 hidden">
+                        Keyingi Savol →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 6: SO'ZLARNI TO'LDIRISH (15 VOCABULARY FILL-IN-THE-BLANKS) -->
+        <section id="sec-fillBlanks" class="tab-content hidden max-w-2xl mx-auto">
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-700/60">
+                
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-700/60">
+                    <div>
+                        <h2 class="text-xl font-bold text-emerald-400">So'zlarni To'ldirish (Fill in the Blanks)</h2>
+                        <p class="text-xs text-slate-400">Gapdagi tushirib qoldirilgan so'z o'rniga mos variantni tanlang</p>
+                    </div>
+                    <span id="fb-score" class="text-sm font-semibold text-amber-400 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+                        Ball: 0 / 0
+                    </span>
+                </div>
+
+                <div class="mb-4">
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="fb-progress-bar" class="bg-gradient-to-r from-brand-500 to-emerald-300 h-full transition-all duration-300" style="width: 6.6%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400 mt-1">
+                        <span id="fb-question-idx">Savol 1 / 15</span>
+                        <span id="fb-percent">0%</span>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-slate-900/80 rounded-xl border border-slate-800 mb-6 text-center space-y-2 shadow-inner">
+                    <h3 id="fb-stem-cn" class="text-lg sm:text-xl font-medium text-white font-cn leading-relaxed">
+                        经理让服务员把所有桌子都_____干净。
+                    </h3>
+                    <p id="fb-stem-py" class="text-xs text-amber-400 font-mono"></p>
+                    <p id="fb-stem-uzb" class="text-xs text-slate-400 italic"></p>
+                </div>
+
+                <div id="fb-options" class="grid grid-cols-2 gap-3 mb-6">
+                    <!-- Choices -->
+                </div>
+
+                <div id="fb-explanation" class="hidden mb-6 p-4 rounded-xl bg-slate-900/95 border border-slate-700 text-xs sm:text-sm text-slate-300 shadow">
+                    <!-- Feedback -->
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="nextFillBlankQuestion()" id="fb-next-btn" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl text-sm transition shadow-lg shadow-brand-600/30 hidden">
+                        Keyingi Savol →
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER WITH COPYRIGHT -->
+    <footer class="w-full glass-panel border-t border-slate-800 mt-12 py-6 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p class="text-sm font-semibold text-brand-400 tracking-wider">HSK 4- Lesson 7</p>
+            <p class="text-xs text-slate-400">
+                © 2026 Dilfuza Kāng lǎo shī (<a href="https://t.me/diffila" target="_blank" class="text-emerald-400 hover:underline">telegram@diffila</a>)
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. DATA: 33 VOCABULARY ITEMS (UZBEK, RUSSIAN, ENGLISH)
+        const vocabList = [
+            { id: 1, hanzi: "流血", pinyin: "liú xiě", pos: "fe'l", uzb: "qon chiqmoq, qon oqmoq", rus: "кровоточить, идти (о крови)", eng: "to bleed" },
+            { id: 2, hanzi: "擦", pinyin: "cā", pos: "fe'l", uzb: "artmoq, tozalamoq", rus: "вытирать, тереть", eng: "to wipe, to rub" },
+            { id: 3, hanzi: "气候", pinyin: "qìhòu", pos: "ot", uzb: "iqlim", rus: "климат", eng: "climate" },
+            { id: 4, hanzi: "估计", pinyin: "gūji", pos: "fe'l", uzb: "taxmin qilmoq, mo'ljallamoq", rus: "оценивать, предполагать", eng: "to estimate, to reckon" },
+            { id: 5, hanzi: "咳嗽", pinyin: "késou", pos: "fe'l", uzb: "yo'talmoq", rus: "кашлять", eng: "to cough" },
+            { id: 6, hanzi: "严重", pinyin: "yánzhòng", pos: "sifat", uzb: "jiddiy, og'ir", rus: "серьезный, тяжелый", eng: "serious, severe" },
+            { id: 7, hanzi: "窗户", pinyin: "chuānghu", pos: "ot", uzb: "deraza", rus: "окно", eng: "window" },
+            { id: 8, hanzi: "空气", pinyin: "kōngqì", pos: "ot", uzb: "havo", rus: "воздух", eng: "air" },
+            { id: 9, hanzi: "抽烟", pinyin: "chōu yān", pos: "fe'l", uzb: "chekmoq, sigaret chekmoq", rus: "курить", eng: "to smoke a cigarette" },
+            { id: 10, hanzi: "动作", pinyin: "dòngzuò", pos: "ot", uzb: "harakat, fe'l-atvor", rus: "движение, жест", eng: "movement, action" },
+            { id: 11, hanzi: "帅", pinyin: "shuài", pos: "sifat", uzb: "kelishgan, barno (yigitlarga)", rus: "красивый, статный (о мужчинах)", eng: "handsome, cool" },
+            { id: 12, hanzi: "出现", pinyin: "chūxiàn", pos: "fe'l", uzb: "paydo bo'lmoq, yuzaga kelmoq", rus: "появляться, возникать", eng: "to appear, to emerge" },
+            { id: 13, hanzi: "后悔", pinyin: "hòuhuǐ", pos: "fe'l", uzb: "afsuslanmoq, pushaymon bo'lmoq", rus: "сожалеть, раскаиваться", eng: "to regret" },
+            { id: 14, hanzi: "来不及", pinyin: "láibují", pos: "fe'l", uzb: "ulgurmaslik, kechikmoq", rus: "не успеть, поздно", eng: "too late to do something" },
+            { id: 15, hanzi: "反对", pinyin: "fǎnduì", pos: "fe'l", uzb: "qarshi bo'lmoq, e'tiroz bildirmoq", rus: "быть против, возражать", eng: "to oppose, to object" },
+            { id: 16, hanzi: "大夫", pinyin: "dàifu", pos: "ot", uzb: "shifokor, tabib", rus: "врач, доктор", eng: "doctor" },
+            { id: 17, hanzi: "植物", pinyin: "zhíwù", pos: "ot", uzb: "o'simlik, o't-o'lan", rus: "растение", eng: "plant" },
+            { id: 18, hanzi: "研究", pinyin: "yánjiū", pos: "fe'l", uzb: "o'rganmoq, izlanmoq", rus: "исследовать, изучать", eng: "to research, to study" },
+            { id: 19, hanzi: "超过", pinyin: "chāoguò", pos: "fe'l", uzb: "oshmoq, o'tib ketmoq", rus: "превышать, превосходить", eng: "to exceed, to surpass" },
+            { id: 20, hanzi: "散步", pinyin: "sàn bù", pos: "fe'l", uzb: "sayr qilmoq, piyoda yurmoq", rus: "гулять, гулять пешком", eng: "to take a walk, to stroll" },
+            { id: 21, hanzi: "指", pinyin: "zhǐ", pos: "fe'l", uzb: "ko'rsatmoq, anglatmoq", rus: "указывать, означать", eng: "to point to, to refer to" },
+            { id: 22, hanzi: "精神", pinyin: "jīngshén", pos: "ot", uzb: "ruhiyat, kayfiyat, tetiklik", rus: "дух, психика, бодрость", eng: "spirit, mind, vigor" },
+            { id: 23, hanzi: "教授", pinyin: "jiàoshòu", pos: "ot", uzb: "professor", rus: "профессор", eng: "professor" },
+            { id: 24, hanzi: "数字", pinyin: "shùzì", pos: "ot", uzb: "son, raqam", rus: "цифра, число", eng: "number, digit" },
+            { id: 25, hanzi: "说明", pinyin: "shuōmíng", pos: "fe'l", uzb: "izohlamoq, tushuntirmoq", rus: "объяснять, излагать", eng: "to explain, to illustrate" },
+            { id: 26, hanzi: "要是", pinyin: "yàoshi", pos: "bog'lovchi", uzb: "agarda, agar", rus: "если, если бы", eng: "if, in case" },
+            { id: 27, hanzi: "既", pinyin: "jì", pos: "ravish", uzb: "ham ... (既...又...)", rus: "как ..., так и ...", eng: "both ... and ..." },
+            { id: 28, hanzi: "减肥", pinyin: "jiǎn féi", pos: "fe'l", uzb: "vaznni kamaytirmoq, ozmoq", rus: "худеть, снижать вес", eng: "to lose weight" },
+            { id: 29, hanzi: "辛苦", pinyin: "xīnkǔ", pos: "sifat", uzb: "qiyin, mashaqqatli", rus: "тяжелый, упорный", eng: "hard, laborious" },
+            { id: 30, hanzi: "肚子", pinyin: "dùzi", pos: "ot", uzb: "qorin", rus: "живот", eng: "belly, stomach" },
+            { id: 31, hanzi: "感情", pinyin: "gǎnqíng", pos: "ot", uzb: "his-tuyg'u, muhabbat, munosabat", rus: "чувство, эмоция, любовь", eng: "emotion, affection" },
+            { id: 32, hanzi: "烦恼", pinyin: "fánnǎo", pos: "sifat/ot", uzb: "tashvishli, tashvish, g'am", rus: "беспокойство, неприятность", eng: "worry, trouble, annoyed" },
+            { id: 33, hanzi: "掉", pinyin: "diào", pos: "fe'l", uzb: "tashlamoq, tushib ketmoq (natija)", rus: "падать, сбрасывать", eng: "to fall, to drop, off" }
+        ];
+
+        // 2. DATA: ALL 5 DIALOGUES & PASSAGES
+        const dialoguesData = {
+            1: {
+                titleCn: "1. 小李和小林聊天气和身体情况",
+                titlePy: "Xiǎo Lǐ hé Xiǎo Lín liáo tiānqì hé shēntǐ qíngkuàng",
+                lines: [
+                    { speaker: "小李", cn: "你的鼻子怎么流血了？快用纸擦擦。", py: "Nǐ de bízi zěnme liú xiě le? Kuài yòng zhǐ cāca.", uzb: "Burningizdan nega qon kelyapti? Tezda qog'oz bilan artib oling.", rus: "Почему у тебя идет кровь из носа? Быстрее вытри салфеткой.", eng: "Why is your nose bleeding? Quickly wipe it with tissue." },
+                    { speaker: "小林", cn: "我还不习惯北方的气候，估计是天气太干。今天天气不是很冷，你怎么穿这么多？", py: "Wǒ hái bù xíguàn běifāng de qìhòu, gūjì shì tiānqì tài gān. Jīntiān tiānqì bú shì hěn lěng, nǐ zěnme chuān zhème duō?", uzb: "Men hali shimol iqlimiga ko'nikmaganman, taxminimcha havo juda quruq. Bugun havo unchalik sovuq emas, nega buncha ko'p kiyinib oldingiz?", rus: "Я еще не привык к северному климату, думаю, воздух слишком сухой. Сегодня не очень холодно, почему ты так тепло одет?", eng: "I'm not used to the northern climate yet, probably it's too dry. It's not cold today, why are you wearing so much?" },
+                    { speaker: "小李", cn: "就是因为昨天穿得太少，我都感冒了。", py: "Jiù shì yīnwèi zuótiān chuān de tài shǎo, wǒ dōu gǎnmào le.", uzb: "Kecha juda kam kiyinganim sababli shamollab qoldim.", rus: "Из-за того, что вчера оделся слишком легко, я простудился.", eng: "Just because I wore too little yesterday, I caught a cold." },
+                    { speaker: "小林", cn: "最近感冒的人特别多。你去看医生了吗？", py: "Zuìjìn gǎnmào de rén tèbié duō. Nǐ qù kàn yīshēng le ma?", uzb: "Oxirgi paytda shamollaganlar juda ko'p. Shifokorga bordingizmi?", rus: "В последнее время очень много заболевших. Ты ходил к врачу?", eng: "Many people have caught colds recently. Did you see a doctor?" },
+                    { speaker: "小李", cn: "没有，我只是咳嗽，有点儿头疼，不严重，多喝点儿水就好了。", py: "Méiyǒu, wǒ zhǐ shì késou, yǒudiǎnr tóu téng, bù yánzhòng, duō hē diǎnr shuǐ jiù hǎo le.", uzb: "Yo'q, shunchaki yo'talyapman, ozgina boshim og'riyapti, jiddiy emas, ko'proq suv ichsam yaxshi bo'ladi.", rus: "Нет, я только кашляю, немного болит голова, ничего серьезного, попью воды и пройдет.", eng: "No, I just cough and have a slight headache. It's not severe, drinking more water will cure it." },
+                    { speaker: "小林", cn: "春天天气时冷时热，特别容易感冒。这时候一定要多注意保暖，另外，最好经常打开窗户换换空气。", py: "Chūntiān tiānqì shí lěng shí rè, tèbié róngyì gǎnmào. Zhè shíhou yídìng yào zhùyì bǎonuǎn, lìngwài, zuìhǎo jīngcháng dǎkāi chuānghu huànhuan kōngqì.", uzb: "Bahorda havo gah sovuq, gah issiq bo'ladi, shamollash juda oson. Bu vaqtda albatta issiq kiyinishga e'tibor bering, bundan tashqari, tez-tez derazani ochib havoni almashtiring.", rus: "Весной погода переменчива, легко простудиться. Нужно одеваться теплее и регулярно проветривать помещение.", eng: "Spring weather turns cold and warm alternately, so it's easy to catch cold. Keep warm and open windows often for fresh air." }
+                ]
+            },
+            2: {
+                titleCn: "2. 小夏和小雨聊小雨抽烟的事情",
+                titlePy: "Xiǎo Xià hé Xiǎo Yǔ liáo Xiǎo Yǔ chōu yān de shìqing",
+                lines: [
+                    { speaker: "小夏", cn: "你咳嗽好点儿了吗？医生怎么说的？", py: "Nǐ késou hǎo diǎnr le ma? Yīshēng zěnme shuō de?", uzb: "Yo'talingiz biroz tuzaldimi? Shifokor nima dedi?", rus: "Твой кашель стал лучше? Что сказал врач?", eng: "Is your cough better? What did the doctor say?" },
+                    { speaker: "小雨", cn: "还是老样子，他让我以后不要再抽烟了。", py: "Hái shì lǎo yàngzi, tā ràng wǒ yǐhòu bú yào zài chōu yān le.", uzb: "Hamon o'sha ahvol, u menga kelajakda boshqa chekmaslikni tayinladi.", rus: "Все по-старому, он велел мне больше не курить.", eng: "Still the same, he told me not to smoke anymore in the future." },
+                    { speaker: "小夏", cn: "抽烟对身体一点儿好处也没有。", py: "Chōu yān duì shēntǐ yìdiǎnr hǎochù yě méiyǒu.", uzb: "Chekishning sog'liq uchun zarracha ham foydasi yo'q.", rus: "Курение не приносит организму совершенно никакой пользы.", eng: "Smoking has no benefit at all for your physical health." },
+                    { speaker: "小雨", cn: "我也知道，可是我觉得抽烟这个动作看上去很帅。", py: "Wǒ yě zhīdào, kěshì wǒ juéde chōu yān zhège dòngzuò kàn shangqu hěn shuài.", uzb: "Men ham bilaman, lekin chekish harakati tashqaridan juda kelishgan/zo'r ko'rinadi deb o'ylayman.", rus: "Я тоже знаю, но мне кажется, что сам жест курения выглядит круто.", eng: "I know too, but I think the gesture of smoking looks handsome." },
+                    { speaker: "小夏", cn: "等你身体出现问题了，后悔就来不及了。", py: "Děng nǐ shēntǐ chūxiàn wèntí le, hòuhuǐ jiù láibují le.", uzb: "Salomatligingizda muammo paydo bo'lganida afsuslanishga kech bo'ladi.", rus: "Когда начнутся проблемы со здоровьем, раскаиваться будет уже поздно.", eng: "When health issues emerge, it will be too late for regret." },
+                    { speaker: "小雨", cn: "其实家人也一直反对我抽烟，我自己却觉得没什么。但最近总是咳嗽，所以我有些担心了。", py: "Qíshí jiārén yě yìzhí fǎnduì wǒ chōu yān, wǒ zìjǐ què juéde méi shénme. Dàn zuìjìn zǒngshì késou, suǒyǐ wǒ yǒuxiē dānxīn le.", uzb: "Aslida oila a'zolarim ham har doim chekishimga qarshi bo'lishgan, o'zim esa hech narsa emasdek yurardim. Lekin oxirgi paytlarda doim yo'talyapman, shuning uchun biroz xavotirdaman.", rus: "Семья всегда была против моего курения, а сам я не придавал значения. Но последнее время кашляю и начал беспокоиться.", eng: "Actually my family always objected to my smoking. But lately I keep coughing, so I'm a bit worried." },
+                    { speaker: "小夏", cn: "抽烟不仅对自己没好处，还会影响周围人的身体健康。为了你和你的家人，别再抽了。", py: "Chōu yān bùjǐn duì zìjǐ méi hǎochù, hái huì yǐngxiǎng zhōuwéi rén de shēntǐ jiànkāng. Wèile nǐ hé nǐ de jiārén, bié zài chōu le.", uzb: "Chekish nafaqat o'zingizga foydasiz, balki atrofdagi insonlar salomatligiga ham ta'sir qiladi. O'zingiz va oilangiz uchun boshqa chekmang.", rus: "Курение вредит не только вам, но и здоровью окружающих. Ради себя и семьи бросайте курить.", eng: "Smoking harms not only yourself but also people around you. For yourself and family, don't smoke anymore." }
+                ]
+            },
+            3: {
+                titleCn: "3. 小李和小林聊电脑对身体的影响",
+                titlePy: "Xiǎo Lǐ hé Xiǎo Lín liáo diànnǎo duì shēntǐ de yǐngxiǎng",
+                lines: [
+                    { speaker: "小李", cn: "我最近眼睛总是跳，大夫说是是因为我长时间看电脑，眼睛太累。", py: "Wǒ zuìjìn yǎnjing zǒng shì tiào, dàifu shuō shì yīnwèi wǒ cháng shíjiān kàn diànnǎo, yǎnjing tài lèi.", uzb: "Oxirgi paytlarda ko'zlarim tez-tez pirpiramoqda, shifokor kompyuterga uzoq qaraganim sabab ko'zlarim toliqqanini aytdi.", rus: "В последнее время у меня дергается глаз, врач сказал, глаза переутомились от компьютера.", eng: "My eye twitches lately. Doctor said it's because I look at computer too long and eyes are strained." },
+                    { speaker: "小林", cn: "长时间坐在电脑前面工作，眼睛很容易累。最好是每过一小时就休息休息，然后再开始工作。", py: "Cháng shíjiān zuò zài diànnǎo qiánmian gōngzuò, yǎnjing hěn róngyì lèi. Zuìhǎo shì měi guò yì xiǎoshí jiù xiūxi xiūxi, ránhòu zài kāishǐ gōngzuò.", uzb: "Kompyuter qarshisida uzoq o'tirib ishlaganda ko'zlar oson charchaydi. Har bir soatda biroz dam olib, keyin ishni davom ettirgan ma'qul.", rus: "Длительная работа за компьютером утомляет глаза. Лучше отдыхать каждый час перед продолжением.", eng: "Working at computer long hours tires eyes easily. Best to take a break every hour before working again." },
+                    { speaker: "小李", cn: "医生也这么说，他还告诉我要多向远处看看，尤其是多看看绿色的植物。", py: "Yīshēng yě zhème shuō, tā hái gàosu wǒ yào duō xiàng yuǎn chù kànkan, yóuqí shì duō kànkan lǜsè de zhíwù.", uzb: "Shifokor ham shunday dedi, u menga uzoqqa tez-tez qarashni, ayniqsa yashil o'simliklarga ko'proq qarashni tayinladi.", rus: "Врач тоже так сказал, а еще посоветовал смотреть вдаль и почаще разглядывать зеленые растения.", eng: "Doctor also said so, advising me to look into distance, especially looking at green plants." },
+                    { speaker: "小林", cn: "长时间对着电脑不仅对眼睛不好，身体也会不舒服。研究发现，如果人一天静坐超过6小时，就会影响身体健康。", py: "Cháng shíjiān duìzhe diànnǎo bùjǐn duì yǎnjing bù hǎo, shēntǐ yě huì bù shūfu. Yánjiū fāxiàn, rúguǒ rén yì tiān jìng zuò chāoguò 6 xiǎoshí, jiù huì yǐngxiǎng shēntǐ jiànkāng.", uzb: "Kompyuterga uzoq tikilish nafaqat ko'zga zarar, balki butun vujudni noqulay qiladi. Tadqiqotlar ko'rsatishicha, inson bir kunda 6 soatdan ortiq qimirlamay o'tirsa, sog'lig'iga jiddiy putur yetadi.", rus: "Компьютер вредит глазам и телу. Исследования показывают: сидение более 6 часов в день подрывает здоровье.", eng: "Facing computers hurts eyes and body. Studies show sitting still over 6 hours daily harms health." },
+                    { speaker: "小李", cn: "是啊！像咱们这些久坐办公室的人要注意，有时间应该多站起来活动活动。", py: "Shì a! Xiàng zánmen zhèxiē jiǔ zuò bàngōngshì de rén yào zhùyì, yǒu shíjiān yīnggāi duō zhàn qǐlái huódòng huódòng.", uzb: "To'g'ri! Bizdek idorada uzoq o'tiradigan kishilar hushyor bo'lishi kerak, vaqt bo'ldi deguncha o'rindan turib biroz harakat qilish lozim.", rus: "Да! Нам, офисным работникам, нужно чаще вставать и разминаться.", eng: "True! Those of us sitting in offices must stand up and stretch whenever possible." },
+                    { speaker: "小林", cn: "好，咱们午饭后就去附近的公园散散步吧。", py: "Hǎo, zánmen wǔfàn hòu jiù qù fùjìn de gōngyuán sànsan bù ba.", uzb: "Kelishdik, tushlikdan so'ng yaqin-atrafdagi istirohat bog'iga borib biroz sayr qilaylik.", rus: "Отлично, давай после обеда прогуляемся в соседнем парке.", eng: "Great, let's take a stroll in the nearby park after lunch." }
+                ]
+            },
+            4: {
+                titleCn: "4. 短文: 健康与精神 (Sog'lomlik va Ruhiyat)",
+                titlePy: "Duǎnwén: Jiànkāng yǔ jīngshén",
+                lines: [
+                    { speaker: "Matn", cn: "每个人都希望自己健康，那么什么才是健康呢？过去，人们认为健康就是指身体不生病。", py: "Měi ge rén dōu xīwàng zìjǐ jiànkāng, nàme shénme cái shì jiànkāng ne? Guòqù, rénmen rènwéi jiànkāng jiù shì zhǐ shēntǐ bù shēng bìng.", uzb: "Har bir inson sog'lom bo'lishni xohlaydi, ammo haqiqiy sog'lomlik nima? Ilgari odamlar sog'lomlikni faqat tana kasal bo'lmasligi deb hisoblashar edi.", rus: "Каждый желает себе здоровья, но что это такое? Раньше считали, что здоровье — это лишь отсутствие болезней.", eng: "Everyone hopes to be healthy, but what is health? In the past people thought it simply meant no illness." },
+                    { speaker: "Matn", cn: "但是，现在人们认识到，健康还指精神上的健康。只有身体和精神都健康，才算是真正的健康。", py: "Dànshì, xiànzài rénmen rènshí dào, jiànkāng hái zhǐ jīngshén shang de jiànkāng. Zhǐyǒu shēntǐ hé jīngshén dōu jiànkāng, cái suàn shì zhēnzhèng de jiànkāng.", uzb: "Ammo hozirgi kunda insonlar ruhiy salomatlik ham muhimligini anglab yetdilar. Faqat tana va ruhiyat ikkalasi ham sog'lom bo'lsagina, haqiqiy salomatlik hisoblanadi.", rus: "Однако сейчас люди понимают, что здоровье включает и психическое состояние. Настоящее здоровье — гармония тела и духа.", eng: "Now people realize health includes mental wellness. Only when body and spirit are healthy is it true health." },
+                    { speaker: "Matn", cn: "有一位教授用数字来说明健康有多么重要：要是健康是1，其他都是1后面的0；如果没有1，不管有多少0也没用。", py: "Yǒu yí wèi jiàoshòu yòng shùzì lái shuōmíng jiànkāng yǒu duōme zhòngyào: Yàoshi jiànkāng shì yī, qítā dōu shì yī hòumiàn de líng; rúguǒ méiyǒu yī, bùguǎn yǒu duōshao líng yě méi yòng.", uzb: "Bir professor salomatlik qanchalik muhimligini raqamlar bilan tushuntirgan: Agar salomatlik 1 bo'lsa, qolgan barcha narsa 1 ning ortidagi 0 dir; agar 1 bo'lmasa, qancha 0 bo'lsa ham foydasiz.", rus: "Профессор объяснил: если здоровье — это 1, то остальное — нули за ним; без 1 любые нули бесполезны.", eng: "A professor explained: If health is 1, rest are zeros behind 1; without 1, zeros are meaningless." },
+                    { speaker: "Matn", cn: "所以我们平时一定要注意锻炼，别等健康出问题了才后悔。", py: "Suǒyǐ wǒmen píngshí yídìng yào zhùyì duànliàn, bié děng jiànkāng chū wèntí le cái hòuhuǐ.", uzb: "Shuning uchun biz kundalik hayotda jismoniy mashqlarga e'tibor qaratishimiz kerak, salomatlikda muammo paydo bo'lishini kutib pushaymon bo'lmaylik.", rus: "Поэтому нужно тренироваться, не дожидаясь проблем со здоровьем.", eng: "Therefore we must exercise regularly, rather than waiting for health problems to regret." }
+                ]
+            },
+            5: {
+                titleCn: "5. 短文: 最好的医生是自己",
+                titlePy: "Duǎnwén: Zuì hǎo de yīshēng shì zìjǐ",
+                lines: [
+                    { speaker: "Matn", cn: "我听一位医生说过一句话：“最好的医生是自己，最好的药是时间，最好的运动是散步。”", py: "Wǒ tīng yí wèi yīshēng shuōguo yí jù huà: “Zuì hǎo de yīshēng shì zìjǐ, zuì hǎo de yào shì shíjiān, zuì hǎo de yùndòng shì sàn bù.”", uzb: "Men bir shifokorning quyidagi gapini eshitganman: 'Eng yaxshi tabib - o'zing, eng yaxshi dori - vaqt, eng yaxshi sport - piyoda sayr qilish.'", rus: "Я слышал от врача слова: «Лучший врач — ты сам, лучшее лекарство — время, лучший спорт — ходьба».", eng: "I heard a doctor say: 'The best doctor is yourself, the best medicine is time, the best exercise is walking.'" },
+                    { speaker: "Matn", cn: "前两条我理解得不深，最后一条我完全同意。散步是生活中最简单的锻炼方法，既可以活动身体，又可以减肥，而且不会像跑步那样辛苦。", py: "Qián liǎng tiáo wǒ lǐjiě de bù shēn, zuìhòu yì tiáo wǒ wánquán tóngyì. Sàn bù shì shēnghuó zhōng zuì jiǎndān de duànliàn fāngfǎ, jì kěyǐ huódòng shēntǐ, yòu kěyǐ jiǎn féi, érqiě bú huì xiàng pǎobù nàyàng xīnkǔ.", uzb: "Dastlabki ikkita fikrni chuqur tushunmagan bo'lsam-da, oxirgisiga butunlay qo'shilaman. Sayr qilish tanani harakatlantiradi, ortiqcha vazndan xalos qiladi va yugurishdek mashaqqatli emas.", rus: "С последним я полностью согласен. Прогулка разминает тело, помогает похудеть и не изнуряет.", eng: "I agree with the last point. Walking moves the body, helps lose weight, and isn't tiring like running." },
+                    { speaker: "Matn", cn: "晚饭后，一家人一起出去散散步，是一件很幸福的事情。肚子吃饱了需要活动，家人忙了一天需要交流，夫妻说说一天的工作能加深感情，听孩子谈谈学校里有意思的事，一天的烦恼就都跑掉了。", py: "Wǎnfàn hòu, yì jiā rén yìqǐ chūqù sànsan bù, shì yí jiàn hěn xìngfú de shìqing. Dùzi chībǎo le xūyào huódòng, jiārén mángle yì tiān xūyào jiāoliú, fūqī shuōshuo yì tiān de gōngzuò néng jiāshēn gǎnqíng, tīng háizi tántan xuéxiào li yǒu yìsi de shì, yì tiān de fánnǎo jiù dōu pǎodiào le.", uzb: "Kechki ovqatdan so'ng butun oila bilan sayrga chiqish nihoyatda baxtli ishdir. To'ygan qorin harakat talab qiladi, bir kunlik charchoqdan so'ng oilaviy suhbat mehrni oshiradi, bolalarning qiziqarli gaplarini tinglasangiz, bir kunlik barcha g'am-tashvishlar uchib ketadi.", rus: "Прогулка всей семьей после ужина — счастье. Общение укрепляет любовь, а детские истории уносят все заботы.", eng: "Walking after dinner with family brings joy. Communication deepens affection and drives away all daily worries." }
+                ]
+            }
         };
 
-        const LESSONS = [
+        // 3. DATA: GRAMMAR POINTS & EXAMPLES
+        const grammarPoints = [
             {
-                id: 1,
-                title: { cn: "肯定形式 (Tasdiq shakli)", uz: "\"得\" yordamchisi bilan tasdiq gaplar" },
-                description: { cn: "描述动作进行的程度或状态。", uz: "Harakatning bajarilish darajasini yoki holatini ifodalash." },
-                structures: [
-                    "Ega + Fe'l + 得 + (Ravish) + Sifat",
-                    "Ega + Fe'l + To'ld + Fe'l + 得 + (Ravish) + Sifat"
-                ],
+                title: "1. 估计 (gūji) - Taxmin qilmoq / Предполагать",
+                ruleUzb: "“估计” (fe'l) aniq va ma'lum holatlarga asoslanib taxminiy xulosa chiqarishni anglatadi. Gapda sof kesim bo'ladi. (Taqqos: “可能” modal fe'l yoki sifat bo'la oladi).",
+                ruleRus: "«估计» (глагол) выражает предположение на основе известных фактов. Может выступать сказуемым.",
+                ruleEng: "'估计' is a verb expressing estimation or supposition based on circumstances.",
                 examples: [
-                {
-                    structureType: "结构 1: Ega + Fe'l + 得 + Sifat",
-                    chars: ["他", "跑", "得", "快"],
-                    pinyin: ["Tā", "pǎo", "de", "kuài"],
-                    uzbek: ["U tez yuguradi"],
-                    roles: ["subject", "predicate", "particle", "adjective"]
-                },
-                {
-                    structureType: "结构 1: Ega + Fe'l + 得 + Sifat",
-                    chars: ["妹妹", "起", "得", "早"],
-                    pinyin: ["Mèimei", "qǐ", "de", "zǎo"],
-                    uzbek: ["Singlim erta turadi"],
-                    roles: ["subject", "predicate", "particle", "adjective"]
-                },
-                {
-                    structureType: "结构 1 (Ravish bilan): ... 得 + Ravish + Sifat",
-                    chars: ["我", "睡", "得", "也", "早"],
-                    pinyin: ["Wǒ", "shuì", "de", "yě", "zǎo"],
-                    uzbek: ["Men ham erta uxlayman"],
-                    roles: ["subject", "predicate", "particle", "adverb", "adjective"]
-                },
-                {
-                    structureType: "结构 2: Ega + Fe'l + To'ld + Fe'l + 得 + Sifat",
-                    chars: ["他", "学", "汉语", "学", "得", "好"],
-                    pinyin: ["Tā", "xué", "Hànyǔ", "xué", "de", "hǎo"],
-                    uzbek: ["U xitoy tilini yaxshi o'rganadi"],
-                    roles: ["subject", "predicate", "object", "predicate", "particle", "adjective"]
-                },
-                {
-                    structureType: "结构 2 (Ravish bilan): ... 得 + Ravish + Sifat",
-                    chars: ["我", "写", "汉字", "写", "得", "很", "好"],
-                    pinyin: ["Wǒ", "xiě", "Hànzì", "xiě", "de", "hěn", "hǎo"],
-                    uzbek: ["Men xitoy iyerogliflarini juda yaxshi yozaman"],
-                    roles: ["subject", "predicate", "object", "predicate", "particle", "adverb", "adjective"]
-                }
+                    { cn: "我还不习惯北方的气候，估计是天气太干。", py: "Wǒ hái bù xíguàn běifāng de qìhòu, gūjì shì tiānqì tài gān.", uzb: "Men hali shimol iqlimiga ko'nikmadim, taxminimcha havo juda quruq.", rus: "Я еще не привык к северному климату, думаю, воздух слишком сухой.", eng: "I'm not used to northern climate, estimation is that it's too dry." },
+                    { cn: "你有没有去问问小王？估计他应该有办法。", py: "Nǐ yǒu méiyǒu qù wènwen Xiǎo Wáng? Gūjì tā yīnggāi yǒu bànfǎ.", uzb: "Xiao Wangdan so'rab ko'rdingizmi? Taxminimcha unda chora bo'lishi kerak.", rus: "Ты спросил Сяо Вана? Думаю, у него должно быть решение.", eng: "Did you ask Xiao Wang? Probably he has a solution." },
+                    { cn: "机场通知飞机晚点一个小时，估计他下午六点才能到上海。", py: "Jīchǎng tōngzhī fēijī wǎndiǎn yí gè xiǎoshí, gūjì tā xiàwǔ liù diǎn cái néng dào Shànghǎi.", uzb: "Aeroport samolyot bir soat kechikishini bildirdi, taxminan u soat oltida Shanxayga yetib keladi.", rus: "Аэропорт сообщил о задержке рейса на час, вероятно, он прибудет в 6 вечера.", eng: "Flight is delayed by an hour, estimated arrival in Shanghai is 6 PM." }
                 ]
             },
             {
-                id: 2,
-                title: { cn: "否定形式 (Inkor shakli)", uz: "\"得\" yordamchisi bilan inkor gaplar" },
-                description: { cn: "在形容词前加“不”表示否定。", uz: "Sifat oldiga \"bù\" qo'shib inkor yasaladi." },
-                structures: [
-                    "Ega + Fe'l + 得 + 不 + Sifat",
-                    "Ega + Fe'l + To'ld + Fe'l + 得 + 不 + Sifat"
-                ],
+                title: "2. 来不及 (láibují) - Ulgurmaslik / Не успеть",
+                ruleUzb: "“来不及” (fe'l) vaqt ozligi yoki qisqaligi sababli biron ishga ulgurmaslikni, kech qolishni bildiradi.",
+                ruleRus: "«来不及» означает недостаток времени для выполнения действия, слишком поздно.",
+                ruleEng: "'来不及' means there is not enough time to do something / too late.",
                 examples: [
-                {
-                    structureType: "结构 1: Ega + Fe'l + 得 + 不 + Sifat",
-                    chars: ["他", "跑", "得", "不", "快"],
-                    pinyin: ["Tā", "pǎo", "de", "bú", "kuài"],
-                    uzbek: ["U tez yugurmaydi"],
-                    roles: ["subject", "predicate", "particle", "negative", "adjective"]
-                },
-                {
-                    structureType: "结构 1: Ega + Fe'l + 得 + 不 + Sifat",
-                    chars: ["我", "住", "得", "不", "远"],
-                    pinyin: ["Wǒ", "zhù", "de", "bù", "yuǎn"],
-                    uzbek: ["Men uzoqda yashamayman"],
-                    roles: ["subject", "predicate", "particle", "negative", "adjective"]
-                },
-                {
-                    structureType: "结构 2: Ega + Fe'l + To'ld + Fe'l + 得 + 不 + Sifat",
-                    chars: ["她", "做", "饭", "做", "得", "不", "好"],
-                    pinyin: ["Tā", "zuò", "fàn", "zuò", "de", "bù", "hǎo"],
-                    uzbek: ["U ovqatni yaxshi pishirolmaydi"],
-                    roles: ["subject", "predicate", "object", "predicate", "particle", "negative", "adjective"]
-                },
-                {
-                    structureType: "结构 2: Ega + Fe'l + To'ld + ... + 得 + 不 + Sifat",
-                    chars: ["姐姐", "唱", "歌", "唱", "得", "不", "错"],
-                    pinyin: ["Jiějie", "chàng", "gē", "chàng", "de", "bú", "cuò"],
-                    uzbek: ["Opam qo'shiqni yomon aytmaydi (yaxshi aytadi)"],
-                    roles: ["subject", "predicate", "object", "predicate", "particle", "negative", "adjective"]
-                }
+                    { cn: "等你身体出现问题了，后悔就来不及了。", py: "Děng nǐ shēntǐ chūxiàn wèntí le, hòuhuǐ jiù láibují le.", uzb: "Salomatligingizda muammo paydo bo'lgach, afsuslanishga kech bo'ladi.", rus: "Когда возникнут проблемы со здоровьем, жалеть будет поздно.", eng: "When health issues appear, regret will be too late." },
+                    { cn: "今天来不及开会了，明天我们再找时间说这个问题吧。", py: "Jīntiān láibují kāihuì le, míngtiān wǒmen zài zhǎo shíjiān shuō zhège wèntí ba.", uzb: "Bugun majlis o'tkazishga vaqt yetmaydi, ertaga bu masalani gaplashamiz.", rus: "Сегодня мы не успеем провести собрание, давайте обсудим завтра.", eng: "No time for meeting today, let's find time tomorrow to discuss." },
+                    { cn: "你不是和同学约了下午两点见面吗？再不走就来不及了。", py: "Nǐ bú shì hé tóngxué yuē le xiàwǔ liǎng diǎn jiànmiàn ma? Zài bù zǒu jiù láibují le.", uzb: "Sinfdoshlar bilan soat ikkida uchrashmoqchi emasmidingiz? Hozir chiqmasangiz ulgurmaysiz.", rus: "Ты же договорился о встрече в 2 часа? Если сейчас не выйдешь, опоздаешь.", eng: "Didn't you make an appointment at 2 PM? You won't make it if you don't leave now." }
                 ]
             },
             {
-                id: 3,
-                title: { cn: "比较结构 (Solishtirish)", uz: "\"比\" va \"得\" ishtirokida solishtirish" },
-                description: { cn: "结合“比”字句和“得”字句进行比较。", uz: "\"Bi\" (qaraganda) va \"De\" yordamchilarini birga ishlatish." },
-                structures: [
-                    "A 比 B + Fe'l + 得 + Sifat",
-                    "A + Fe'l + 得 + 比 B + Sifat"
-                ],
+                title: "3. 离合词重叠 - Ajratma so'zlar reduplikatsiyasi (AAB)",
+                ruleUzb: "Ajratma so'zlar takrorlanganda “AAB” shaklida bo'ladi (masalan: 散散步, 帮帮忙, 睡睡觉, 游游泳). Bu harakatning qisqaligi va yengilligini bildiradi.",
+                ruleRus: "Раздельно-структурные глаголы удваиваются по модели «AAB», выражая кратковременность действия.",
+                ruleEng: "Separable verbs duplicate in 'AAB' form, indicating a short, relaxed action.",
                 examples: [
-                {
-                    structureType: "结构 1: A 比 B + Fe'l + 得 + Sifat",
-                    chars: ["哥哥", "比", "弟弟", "跑", "得", "快"],
-                    pinyin: ["Gēge", "bǐ", "dìdi", "pǎo", "de", "kuài"],
-                    uzbek: ["Aka ukasidan tezroq yuguradi"],
-                    roles: ["subject", "comparison", "object", "predicate", "particle", "adjective"]
-                },
-                {
-                    structureType: "结构 1: A 比 B + Fe'l + 得 + Sifat",
-                    chars: ["我", "妻子", "比", "我", "做", "得", "好"],
-                    pinyin: ["Wǒ qīzi", "bǐ", "wǒ", "zuò", "de", "hǎo"],
-                    uzbek: ["Xotinim mendan yaxshiroq bajaradi"],
-                    roles: ["subject", "comparison", "object", "predicate", "particle", "adjective"]
-                },
-                {
-                    structureType: "结构 2: A + Fe'l + 得 + 比 B + Sifat",
-                    chars: ["他", "跑", "得", "比", "我", "快"],
-                    pinyin: ["Tā", "pǎo", "de", "bǐ", "wǒ", "kuài"],
-                    uzbek: ["U mendan tezroq yuguradi"],
-                    roles: ["subject", "predicate", "particle", "comparison", "object", "adjective"]
-                }
+                    { cn: "咱们午饭后就去附近的公园散散步吧。", py: "Zánmen wǔfàn hòu jiù qù fùjìn de gōngyuán sànsan bù ba.", uzb: "Tushlikdan so'ng yaqin-atrofdagi bog'ga borib biroz sayr qilaylik.", rus: "Давай после обеда погуляем в парке.", eng: "Let's take a short stroll in the nearby park after lunch." },
+                    { cn: "行李箱怎么这么重啊！你快来帮帮我的忙。", py: "Xínglixiāng zěnme zhème zhòng a! Nǐ kuài lái bāngbang wǒ de máng.", uzb: "Chamadon nega buncha og'ir! Tezroq menga qarashib yuboring.", rus: "Чемодан такой тяжелый! Помоги мне скорее.", eng: "Suitcase is so heavy! Come and help me." },
+                    { cn: "周末马克一般在宿舍看看书、听听音乐、睡睡觉。", py: "Zhōumò Mǎkè yìbān zài sùshè kànkan shū, tīngting yīnyuè, shuìshui jiào.", uzb: "Dam olish kunlari Mark yotoqxonada kitob o'qiydi, musiqa eshitadi va biroz mizg'ib oladi.", rus: "По выходным Марк обычно читает книги, слушает музыку и отсыпается.", eng: "On weekends Mark usually reads books, listens to music, and sleeps." }
+                ]
+            },
+            {
+                title: "4. 要是 (yàoshi) - Agarda, agar / Если",
+                ruleUzb: "“要是” (bog'lovchi) shart yoki farazni bildiradi. Ko'pincha “要是……（的话），就……” strukturasi bilan qo'llanadi.",
+                ruleRus: "Союз «要是» выражает условие («если»). Часто в сочетании «要是……（的话），就……».",
+                ruleEng: "'要是' is a conjunction meaning 'if', often paired with '就'.",
+                examples: [
+                    { cn: "要是健康是1，其他都是1后面的0。", py: "Yàoshi jiànkāng shì yī, qítā dōu shì yī hòumiàn de líng.", uzb: "Agar salomatlik 1 bo'lsa, qolgan barchasi 1 ning ortidagi 0 dir.", rus: "Если здоровье — это 1, то остальное — нули позади.", eng: "If health is 1, all else are zeros behind 1." },
+                    { cn: "你要是有时间，就多回家看看爸妈。", py: "Nǐ yàoshi yǒu shíjiān, jiù duō huí jiā kànkan bàma.", uzb: "Agarda vaqtingiz bo'lsa, uyga borib ota-onangizdan xabar oling.", rus: "Если будет время, почаще навещай родителей.", eng: "If you have time, visit your parents at home." },
+                    { cn: "要是质量比别人的好的话，那么价格贵一点儿也是可以接受的。", py: "Yàoshi zhìliàng bǐ biérén de hǎo de huà, nàme jiàgé guì yìdiǎnr yě shì kěyǐ jiēshòu de.", uzb: "Agar sifati boshqalarnikidan yaxshi bo'lsa, narxi biroz qimmat bo'lsa ham qabul qilsa bo'ladi.", rus: "Если качество лучше, то более высокая цена вполне приемлема.", eng: "If the quality is better, a slightly higher price is acceptable." }
+                ]
+            },
+            {
+                title: "5. 既……又/也/还…… - Ham ..., ham ... / Как ..., так и ...",
+                ruleUzb: "“既……又/也/还……” teng bog'lovchisi bir vaqtning o'zida ikkita harakat yoki xususiyat mavjudligini bildiradi.",
+                ruleRus: "Соединяет параллельные действия или качества («как ..., так и ...»).",
+                ruleEng: "Connects parallel structures: 'both ... and ...'.",
+                examples: [
+                    { cn: "散步既可以活动身体，又可以减肥。", py: "Sàn bù jì kěyǐ huódòng shēntǐ, yòu kěyǐ jiǎn féi.", uzb: "Sayr qilish ham tanani harakatga keltiradi, ham ozdiradi.", rus: "Прогулка разминает тело и помогает похудеть.", eng: "Walking both exercises the body and aids weight loss." },
+                    { cn: "会说话的人既容易交到朋友，也容易获得成功。", py: "Huì shuōhuà de rén jì róngyì jiāo dào péngyou, yě róngyì huòdé chénggōng.", uzb: "Chiroyli so'zlaydigan inson oson do'st orttiradi va oson muvaffaqiyatga erishadi.", rus: "Умеющий говорить легко находит друзей и добивается успеха.", eng: "Eloquence makes it easy to make friends and succeed." },
+                    { cn: "他那个人做事既不认真，动作还慢。", py: "Tā nà ge rén zuòshì jì bù rènzhēn, dòngzuò hái màn.", uzb: "U inson ishga na jiddiy qaraydi, harakati ham sekin.", rus: "Он делает работу небрежно, да еще и медленно.", eng: "He is neither serious at work nor fast in action." }
                 ]
             }
         ];
 
-        // --- SVG Component ---
+        // 4. DATA: 15 GRAMMAR QUESTIONS (CHINESE CHARACTERS ONLY)
+        const grammarQuizData = [
+            { stem: "机场通知飞机晚点一个小时，估计他下午六点_____到上海。", options: ["A. 才能", "B. 就", "C. 已经", "D. 刚"], correct: 0, exp: "“估计”表示推测，配合“才能”表示动作发生得晚。" },
+            { stem: "他这么几天没来上课，最_____的原因就是他回国了。", options: ["A. 估计", "B. 可能", "C. 必须", "D. 应该"], correct: 1, exp: "“可能”可作形容词修饰名词，构成“最可能的原因”；“估计”无此用法。" },
+            { stem: "你不是和同学约了下午两点见面吗？再不走就_____了。", options: ["A. 来得及", "B. 来不及", "C. 没关系", "D. 不管"], correct: 1, exp: "“来不及”表示因时间短促无法赶上。" },
+            { stem: "咱们午饭后就去附近的公园_____吧。", options: ["A. 散步散步", "B. 散散步", "C. 散步散", "D. 步散步"], correct: 1, exp: "离合词“散步”的重叠形式是 AAB 式：“散散步”。" },
+            { stem: "_____健康是1，其他都是1后面的0。", options: ["A. 要是", "B. 只要", "C. 只有", "D. 虽然"], correct: 0, exp: "“要是”表示假设条件（如果健康是1...）。" },
+            { stem: "散步是生活中最简单的锻炼方法，_____可以活动身体，又可以减肥。", options: ["A. 不仅", "B. 既", "C. 虽然", "D. 尽管"], correct: 1, exp: "固定搭配：“既……又……”，表示同时具有两个方面。" },
+            { stem: "我本来打算去图书馆还书，结果时间太紧_____了。", options: ["A. 来不及", "B. 来得及", "C. 不必", "D. 不用"], correct: 0, exp: "“来不及”表示没有足够时间去完成某事。" },
+            { stem: "很_____他还不知道这件事情。", options: ["A. 估计", "B. 可能", "C. 准备", "D. 打算"], correct: 1, exp: "“很可能”为固定搭配，表示可能性很大；“估计”前不能加“很”。" },
+            { stem: "周末马克一般在宿舍看看书、听听音乐、_____。", options: ["A. 睡睡觉", "B. 睡觉睡", "C. 睡一睡", "D. 睡觉"], correct: 0, exp: "离合词“睡觉”重叠为 AAB 式：“睡睡觉”。" },
+            { stem: "_____你想来中国的大学留学，就需要做好这些准备。", options: ["A. 要是", "B. 即使", "C. 尽管", "D. 因为"], correct: 0, exp: "“要是……就……”表示假设与对应措施。" },
+            { stem: "会说话的人_____容易交到朋友，也容易获得成功。", options: ["A. 既", "B. 越", "C. 虽然", "D. 连"], correct: 0, exp: "“既……也……”关联结构表示并列。" },
+            { stem: "只有身体和精神都健康，_____算是真正的健康。", options: ["A. 才", "B. 就", "C. 也", "D. 都"], correct: 0, exp: "“只有……才……”表示唯一的必要条件。" },
+            { stem: "抽烟不仅对自己没好处，_____会影响周围人的健康。", options: ["A. 还", "B. 就", "C. 却", "D. 才"], correct: 0, exp: "“不仅……还……”表示递进关系。" },
+            { stem: "听孩子谈谈学校里有意思的事，一天的烦恼就都_____了。", options: ["A. 跑掉", "B. 跑来", "C. 跑去", "D. 跑回"], correct: 0, exp: "“跑掉”表示烦恼消除、跑开。" },
+            { stem: "行李箱怎么这么重啊！你快来_____我的忙。", options: ["A. 帮帮", "B. 帮忙", "C. 帮一帮", "D. 帮忙忙"], correct: 0, exp: "离合词“帮忙”中间插入定语时用“帮帮(我的)忙”。" }
+        ];
 
-        const GrammarTree = ({ example, animate }) => {
-            const width = 850;
-            const height = 350;
-            const startY = 50; 
-            const endY = 220; 
-            
-            const count = example.roles.length;
-            const spacing = width / (count + 1);
-            
-            const nodes = example.roles.map((role, index) => {
-                const x = spacing * (index + 1);
-                const term = GRAMMAR_TERMS[role] || { cn: "未知", uz: "Noma'lum", color: "#ccc" };
-                return {
-                    x,
-                    y: endY,
-                    role: role,
-                    char: example.chars[index],
-                    pinyin: example.pinyin[index],
-                    color: term.color,
-                    cnTerm: term.cn,
-                    uzTerm: term.uz
-                };
-            });
+        // 5. DATA: 15 FILL IN THE BLANKS (SO'ZLARNI TO'LDIRISH)
+        const fillBlanksData = [
+            { stemCn: "经理让服务员把所有桌子都_____干净。", stemPy: "Jīnglǐ ràng fúwùyuán bǎ suǒyǒu zhuōzi dōu _____ gānjìng.", stemUzb: "Menejer ofitsiantga barcha stollarni tozalab _____ni buyurdi.", options: ["擦", "估计", "反对", "动作"], correct: 0, exp: "擦 (cā) - artmoq, tozalamoq" },
+            { stemCn: "生气时不要急着做决定，因为这个决定可能让你_____。", stemPy: "Shēngqì shí bú yào jízhe zuò juédìng, yīnwèi zhège juédìng kěnéng ràng nǐ _____.", stemUzb: "Jahlingiz chiqqanda qaror qabul qilishga shoshilmang, bu qaror sizni _____ qilishi mumkin.", options: ["后悔", "散步", "咳嗽", "帅"], correct: 0, exp: "后悔 (hòuhuǐ) - afsuslanmoq" },
+            { stemCn: "他对自己的要求很高，希望比赛的时候把每个_____都做好。", stemPy: "Tā duì zìjǐ de yāoqiú hěn gāo, xīwàng bǐsài de shíhou bǎ měi gè _____ dōu zuò hǎo.", stemUzb: "U o'ziga nisbatan talabchan, musobaqada har bir _____ni mukammal bajarishni xohlaydi.", options: ["动作", "气候", "窗户", "数字"], correct: 0, exp: "动作 (dòngzuò) - harakat" },
+            { stemCn: "你的腿怎么了？快坐下休息一会儿吧。大夫说不_____。", stemPy: "Nǐ de tuǐ zěnme le? Kuài zuòxià xiūxi yìhuǐr ba. Dàifu shuō bù _____.", stemUzb: "Oyoqingizga nima qildi? Shifokor _____ emas dedi.", options: ["严重", "辛苦", "帅", "掉"], correct: 0, exp: "严重 (yánzhòng) - jiddiy, og'ir" },
+            { stemCn: "我听一位_____说过一句话：“最好的医生是自己”。", stemPy: "Wǒ tīng yí wèi _____ shuōguo yí jù huà: “Zuì hǎo de yīshēng shì zìjǐ”.", stemUzb: "Men bir _____ning 'Eng yaxshi tabib o'zing' degan gapini eshitganman.", options: ["大夫", "教授", "动作", "植物"], correct: 0, exp: "大夫 (dàifu) - shifokor, tabib" },
+            { stemCn: "研究发现，如果人一天静坐_____6小时，就会影响身体健康。", stemPy: "Yánjiū fāxiàn, rúguǒ rén yì tiān jìng zuò _____ liù xiǎoshí, jiù huì yǐngxiǎng shēntǐ jiànkāng.", stemUzb: "Tadqiqotlar shuni ko'rsatadiki, kuniga 6 soatdan _____ o'tirish salomatlikka zarardir.", options: ["超过", "估计", "出现", "反对"], correct: 0, exp: "超过 (chāoguò) - oshmoq, o'tib ketmoq" },
+            { stemCn: "经常多看看远处的绿色_____，对眼睛非常有好处。", stemPy: "Jīngcháng duō kànkan yuǎn chù de lǜsè _____, duì yǎnjing fēicháng yǒu hǎochù.", stemUzb: "Uzoqdagi yashil _____ga ko'proq qarash ko'zga juda foydali.", options: ["植物", "气候", "窗户", "肚子"], correct: 0, exp: "植物 (zhíwù) - o'simlik" },
+            { stemCn: "晚饭后，一家人一起出去散散步，既可以活动身体，又可以_____。", stemPy: "Wǎnfàn hòu, yì jiā rén yìqǐ chūqù sànsan bù, jì kěyǐ huódòng shēntǐ, yòu kěyǐ _____.", stemUzb: "Kechki ovqatdan so'ng sayr qilish tanani harakatlantiradi va _____ga yordam beradi.", options: ["减肥", "抽烟", "流血", "咳嗽"], correct: 0, exp: "减肥 (jiǎn féi) - ozmoq, vazn tashlamoq" },
+            { stemCn: "夫妻说说一天的工作能加深_____。", stemPy: "Fūqī shuōshuo yì tiān de gōngzuò néng jiāshēn _____.", stemUzb: "Er-xotin bir kunlik ish haqida gaplashsa _____ni mustahkamlaydi.", options: ["感情", "动作", "数字", "窗户"], correct: 0, exp: "感情 (gǎnqíng) - his-tuyg'u, mehr" },
+            { stemCn: "等你身体_____问题了，后悔就来不及了。", stemPy: "Děng nǐ shēntǐ _____ wèntí le, hòuhuǐ jiù láibují le.", stemUzb: "Salomatligingizda muammo _____ bo'lgach afsuslanishga kech bo'ladi.", options: ["出现", "散步", "指", "擦"], correct: 0, exp: "出现 (chūxiàn) - paydo bo'lmoq" },
+            { stemCn: "听到这个好消息，大家一天的_____就都跑掉了。", stemPy: "Tīngdào zhège hǎo xiāoxi, dàjiā yì tiān de _____ jiù dōu pǎodiào le.", stemUzb: "Bu xushxabarni eshitib, hammayoqning bir kunlik _____i unutilib ketdi.", options: ["烦恼", "气候", "精神", "大夫"], correct: 0, exp: "烦恼 (fánnǎo) - tashvish, g'am" },
+            { stemCn: "有一位_____用数字来说明健康有多么重要。", stemPy: "Yǒu yí wèi _____ yòng shùzì lái shuōmíng jiànkāng yǒu duōme zhòngyào.", stemUzb: "Bir _____ salomatlik qanchalik muhimligini raqamlar bilan tushuntirdi.", options: ["教授", "动作", "窗户", "气候"], correct: 0, exp: "教授 (jiàoshòu) - professor" },
+            { stemCn: "今天的天气太干了，我的鼻子都_____了。", stemPy: "Jīntiān de tiānqì tài gān le, wǒ de bízi dōu _____ le.", stemUzb: "Bugun havo juda quruq, burnimdan _____ kela boshladi.", options: ["流血", "减肥", "散步", "擦"], correct: 0, exp: "流血 (liú xiě) - qon chiqmoq" },
+            { stemCn: "抽烟对身体一点儿好处也没有，家人也一直_____我抽烟。", stemPy: "Chōu yān duì shēntǐ yìdiǎnr hǎochù yě méiyǒu, jiārén yě yìzhí _____ wǒ chōu yān.", stemUzb: "Chekishning salomatlikka foydasi yo'q, oilam ham chekishimga _____.", options: ["反对", "研究", "超过", "说明"], correct: 0, exp: "反对 (fǎnduì) - qarshi bo'lmoq" },
+            { stemCn: "春天最好经常打开_____换换空气。", stemPy: "Chūntiān zuìhǎo jīngcháng dǎkāi _____ huànhuan kōngqì.", stemUzb: "Bahorda _____ni tez-tez ochib havoni almashtirgan ma'qul.", options: ["窗户", "肚子", "数字", "植物"], correct: 0, exp: "窗户 (chuānghu) - deraza" }
+        ];
 
-            return (
-                <div className="min-w-[600px] h-full">
-                    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full bg-slate-50 rounded-xl border border-slate-200 shadow-inner">
-                        <defs>
-                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                            <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
-                        </marker>
-                        </defs>
-                        <g transform={`translate(${width / 2}, ${startY})`}>
-                        <circle r="30" fill="#475569" className={animate ? "animate-pulse" : ""} />
-                        <text y="5" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">Gap</text>
-                        <text y="-40" textAnchor="middle" fill="#64748b" fontSize="14">句子</text>
-                        </g>
-                        {nodes.map((node, i) => (
-                        <g key={i} className="transition-all duration-500 ease-in-out">
-                            <path
-                            d={`M${width / 2} ${startY + 30} C ${width / 2} ${startY + 100}, ${node.x} ${node.y - 100}, ${node.x} ${node.y - 50}`}
-                            fill="none"
-                            stroke={node.color}
-                            strokeWidth="2"
-                            strokeDasharray={animate ? "5,5" : "0"}
-                            opacity="0.6"
-                            className={animate ? "animate-dash" : ""}
-                            />
-                            {/* Increased bubble width to 100 for Uzbek text */}
-                            <g transform={`translate(${node.x}, ${node.y - 70})`}>
-                            <rect x="-50" y="-18" width="100" height="36" rx="18" fill={node.color} className="shadow-sm" />
-                            <text y="4" textAnchor="middle" fill="white" fontSize="11" fontWeight="bold">{node.uzTerm}</text>
-                            <text y="-24" textAnchor="middle" fill={node.color} fontSize="11" fontWeight="bold">{node.cnTerm}</text>
-                            </g>
-                            <g transform={`translate(${node.x}, ${node.y})`}>
-                            <rect x="-40" y="-25" width="80" height="65" rx="8" fill="white" stroke={node.color} strokeWidth="2" className="shadow-sm" />
-                            <text y="5" textAnchor="middle" fontSize="22" fontWeight="bold" fill="#1e293b">{node.char}</text>
-                            <text y="30" textAnchor="middle" fontSize="12" fill="#64748b">{node.pinyin}</text>
-                            </g>
-                        </g>
-                        ))}
-                    </svg>
-                </div>
-            );
-        };
+        // GLOBAL APP STATE
+        let fcIndex = 0;
+        let isFcFlipped = false;
+        let activeVocabList = [...vocabList];
 
-        // --- Main App Component ---
+        let vqCurrentIdx = 0;
+        let vqScore = 0;
+        let vqQuestions = [];
 
-        function ChineseGrammarApp() {
-            const [activeTab, setActiveTab] = useState('learn');
-            const [currentLessonId, setCurrentLessonId] = useState(1);
-            const [currentExampleIndex, setCurrentExampleIndex] = useState(0);
-            const [animateDiagram, setAnimateDiagram] = useState(false);
+        let gqCurrentIdx = 0;
+        let gqScore = 0;
 
-            // For Practice Mode
-            const [practiceSentence, setPracticeSentence] = useState([]);
-            const [feedback, setFeedback] = useState(null); 
-            
-            const currentLesson = LESSONS.find(l => l.id === currentLessonId);
-            const currentExample = currentLesson.examples[currentExampleIndex];
+        let fbCurrentIdx = 0;
+        let fbScore = 0;
 
-            useEffect(() => {
-                setAnimateDiagram(true);
-                const timer = setTimeout(() => setAnimateDiagram(false), 1000);
-                return () => clearTimeout(timer);
-            }, [currentExample, currentLessonId]);
-
-            const practiceWords = [
-                { id: 1, char: "他", pinyin: "Tā", role: "subject", color: GRAMMAR_TERMS.subject.color },
-                { id: 2, char: "跑", pinyin: "pǎo", role: "predicate", color: GRAMMAR_TERMS.predicate.color },
-                { id: 3, char: "得", pinyin: "de", role: "particle", color: GRAMMAR_TERMS.particle.color },
-                { id: 4, char: "快", pinyin: "kuài", role: "adjective", color: GRAMMAR_TERMS.adjective.color },
-                { id: 5, char: "不", pinyin: "bù", role: "negative", color: GRAMMAR_TERMS.negative.color },
-                { id: 6, char: "比", pinyin: "bǐ", role: "comparison", color: GRAMMAR_TERMS.comparison.color },
-                { id: 7, char: "我", pinyin: "wǒ", role: "object", color: GRAMMAR_TERMS.object.color }, 
-                { id: 8, char: "很", pinyin: "hěn", role: "adverb", color: GRAMMAR_TERMS.adverb.color },
-                { id: 9, char: "说", pinyin: "shuō", role: "predicate", color: GRAMMAR_TERMS.predicate.color },
-                { id: 10, char: "做", pinyin: "zuò", role: "predicate", color: GRAMMAR_TERMS.predicate.color },
-                { id: 11, char: "学", pinyin: "xué", role: "predicate", color: GRAMMAR_TERMS.predicate.color },
-                { id: 12, char: "好", pinyin: "hǎo", role: "adjective", color: GRAMMAR_TERMS.adjective.color },
-                { id: 13, char: "慢", pinyin: "màn", role: "adjective", color: GRAMMAR_TERMS.adjective.color },
-                { id: 14, char: "早", pinyin: "zǎo", role: "adjective", color: GRAMMAR_TERMS.adjective.color },
-            ];
-
-            const addToPractice = (word) => {
-                const newWord = { ...word, uniqueId: Date.now() + Math.random() }; 
-                setPracticeSentence([...practiceSentence, newWord]);
-                setFeedback(null);
-            };
-
-            const removeFromPractice = (uniqueId) => {
-                setPracticeSentence(practiceSentence.filter(w => w.uniqueId !== uniqueId));
-                setFeedback(null);
-            };
-
-            const clearPractice = () => {
-                setPracticeSentence([]);
-                setFeedback(null);
-            };
-
-            const checkSentence = () => {
-                if (practiceSentence.length === 0) {
-                setFeedback({ type: 'error', msgCn: '请先选择词语', msgUz: "Iltimos so'zlarni tanlang" });
-                return;
-                }
-
-                const deIndex = practiceSentence.findIndex(w => w.char === '得');
-
-                if (deIndex === -1) {
-                setFeedback({ type: 'error', msgCn: '句子必须包含“得”字', msgUz: "Gapda \"de\" qatnashishi shart" });
-                return;
-                }
-
-                if (deIndex === 0) {
-                setFeedback({ type: 'error', msgCn: '“得”字不能在开头', msgUz: "\"De\" gap boshida kelmaydi" });
-                return;
-                }
-                if (deIndex === practiceSentence.length - 1) {
-                setFeedback({ type: 'error', msgCn: '句子未完成', msgUz: "Gap tugallanmagan" });
-                return;
-                }
-
-                const beforeWord = practiceSentence[deIndex - 1];
-                if (beforeWord.role !== 'predicate') {
-                setFeedback({ 
-                    type: 'error', 
-                    msgCn: `“得”字前面应该是动词，而不是“${beforeWord.char}”`, 
-                    msgUz: `"De" dan oldin fe'l kelishi kerak ("${beforeWord.char}" emas)` 
-                });
-                return;
-                }
-
-                const afterWord = practiceSentence[deIndex + 1];
-                const validAfterRoles = ['adjective', 'adverb', 'negative', 'comparison'];
-                
-                if (!validAfterRoles.includes(afterWord.role)) {
-                setFeedback({ 
-                    type: 'error', 
-                    msgCn: `“得”字后面通常接形容词、否定词或比较词`, 
-                    msgUz: `"De" dan keyin sifat, inkor yoki solishtirish so'zi kelishi kerak` 
-                });
-                return;
-                }
-
-                setFeedback({ type: 'success', msgCn: '做得好！句子结构正确。', msgUz: "Barakalla! Gap tuzilishi to'g'ri." });
-            };
-
-            return (
-                <div className="min-h-screen bg-slate-50 font-sans text-slate-800 pb-8">
-                {/* Mobile-optimized Header */}
-                <header className="bg-blue-600 text-white p-3 sm:p-4 shadow-lg sticky top-0 z-10">
-                    <div className="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0">
-                    <div className="text-center sm:text-left w-full sm:w-auto">
-                        <h1 className="text-lg sm:text-2xl font-bold flex items-center justify-center sm:justify-start gap-2">
-                        <BookOpen size={20} className="sm:w-6 sm:h-6 flex-shrink-0" />
-                        <span className="truncate">Xitoy tili grammatikasi: "得" yordamchisi</span>
-                        </h1>
-                        <p className="text-blue-100 text-xs sm:text-sm truncate">Dilfuza Kāng lǎo shī bilan xitoy tilini o'rganmiz</p>
-                    </div>
-                    <div className="flex gap-2 w-full sm:w-auto">
-                        <button 
-                        onClick={() => setActiveTab('learn')}
-                        className={`flex-1 sm:flex-none px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg font-medium text-sm sm:text-base transition text-center ${activeTab === 'learn' ? 'bg-white text-blue-600 shadow' : 'bg-blue-700 text-white hover:bg-blue-600'}`}
-                        >
-                        学习 (O'rganish)
-                        </button>
-                        <button 
-                        onClick={() => { setActiveTab('practice'); setFeedback(null); }}
-                        className={`flex-1 sm:flex-none px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg font-medium text-sm sm:text-base transition text-center ${activeTab === 'practice' ? 'bg-white text-blue-600 shadow' : 'bg-blue-700 text-white hover:bg-blue-600'}`}
-                        >
-                        练习 (Mashq)
-                        </button>
-                    </div>
-                    </div>
-                </header>
-
-                <main className="max-w-5xl mx-auto p-3 sm:p-4">
-                    
-                    {activeTab === 'learn' && (
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
-                        
-                        {/* Sidebar */}
-                        <div className="lg:col-span-1 space-y-3 lg:sticky lg:top-24 h-fit">
-                        <h2 className="text-base sm:text-lg font-semibold text-slate-700 mb-2 flex items-center gap-2">
-                            <Layout size={18} /> 课程列表 (Mavzular)
-                        </h2>
-                        <div className="flex flex-col gap-2">
-                            {LESSONS.map(lesson => (
-                            <button
-                                key={lesson.id}
-                                onClick={() => {
-                                setCurrentLessonId(lesson.id);
-                                setCurrentExampleIndex(0);
-                                }}
-                                className={`w-full text-left p-3 sm:p-4 rounded-xl border transition-all duration-200 group ${
-                                currentLessonId === lesson.id 
-                                    ? 'bg-blue-600 border-blue-600 text-white shadow-md transform scale-[1.01]' 
-                                    : 'bg-white border-slate-200 hover:border-blue-300 hover:bg-blue-50 text-slate-700'
-                                }`}
-                            >
-                                <div className={`font-bold text-base sm:text-lg mb-1 ${currentLessonId === lesson.id ? 'text-white' : 'text-slate-800'}`}>
-                                {lesson.title.cn}
-                                </div>
-                                <div className={`text-xs sm:text-sm ${currentLessonId === lesson.id ? 'text-blue-100' : 'text-slate-500'}`}>
-                                {lesson.title.uz}
-                                </div>
-                            </button>
-                            ))}
-                        </div>
-                        
-                        <div className="bg-indigo-50 border border-indigo-100 p-3 sm:p-4 rounded-xl mt-4">
-                            <h3 className="font-bold text-indigo-800 text-xs sm:text-sm mb-2 flex items-center gap-2">
-                            <GitMerge size={14}/> 本课结构 (Qurilish)
-                            </h3>
-                            <ul className="text-[10px] sm:text-xs space-y-2 text-indigo-700 font-mono font-semibold">
-                            {currentLesson.structures.map((s, i) => (
-                                <li key={i} className="flex items-start gap-2">
-                                <span className="bg-indigo-200 text-indigo-800 px-1.5 rounded min-w-[1.2em] text-center flex-shrink-0">{i + 1}</span>
-                                <span className="break-words">{s}</span>
-                                </li>
-                            ))}
-                            </ul>
-                        </div>
-                        </div>
-
-                        <div className="lg:col-span-2 space-y-4 sm:space-y-6">
-                        <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
-                            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6 border-b border-slate-100 pb-4 gap-2">
-                            <div>
-                                <span className="inline-block px-2 py-1 bg-blue-100 text-blue-700 rounded-full text-[10px] sm:text-xs font-bold mb-1 sm:mb-2">Lesson {currentLesson.id}</span>
-                                <h2 className="text-xl sm:text-2xl font-bold text-slate-800">{currentLesson.title.cn}</h2>
-                                <h3 className="text-sm sm:text-lg text-slate-500">{currentLesson.title.uz}</h3>
-                            </div>
-                            </div>
-
-                            <div className="flex flex-wrap justify-between items-center mb-4 gap-2">
-                            <span className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider bg-slate-100 px-2 py-1 rounded truncate max-w-[60%]">
-                                {currentExample.structureType}
-                            </span>
-                            <button 
-                                onClick={() => setCurrentExampleIndex(prev => (prev + 1) % currentLesson.examples.length)}
-                                className="flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg font-medium text-xs sm:text-sm transition ml-auto"
-                            >
-                                <RefreshCw size={14} /> <span className="hidden sm:inline">下一个例子</span> (Keyingi)
-                            </button>
-                            </div>
-                            
-                            {/* Scrollable Container for Mobile SVG */}
-                            <div className="w-full aspect-[4/3] sm:aspect-[2/1] bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl border border-slate-200 overflow-hidden relative shadow-inner overflow-x-auto touch-pan-x">
-                            <GrammarTree example={currentExample} animate={animateDiagram} />
-                            <div className="absolute bottom-2 right-2 text-[10px] text-slate-400 sm:hidden pointer-events-none bg-white/50 px-2 rounded">↔ Surish (Scroll)</div>
-                            </div>
-
-                            <div className="mt-4 sm:mt-6 text-center">
-                            <p className="text-xl sm:text-2xl font-bold text-slate-800 tracking-wide mb-1">{currentExample.chars.join(" ")}</p>
-                            <p className="text-base sm:text-lg text-blue-600 font-medium">{currentExample.uzbek}</p>
-                            </div>
-
-                            <div className="mt-6 sm:mt-8 flex flex-wrap gap-2 justify-center text-[10px] sm:text-xs">
-                            {Object.entries(GRAMMAR_TERMS).map(([key, val]) => (
-                                <div key={key} className="flex items-center gap-1.5 px-2 py-1 sm:px-3 sm:py-1.5 rounded-full border border-slate-100 bg-white shadow-sm">
-                                <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full" style={{backgroundColor: val.color}}></div>
-                                <span className="text-slate-600 font-medium">{val.cn}</span>
-                                <span className="text-slate-400 border-l pl-1.5 ml-0.5">{val.uz}</span>
-                                </div>
-                            ))}
-                            </div>
-                        </div>
-                        </div>
-                    </div>
-                    )}
-
-                    {activeTab === 'practice' && (
-                    <div className="max-w-2xl mx-auto space-y-6 sm:space-y-8">
-                        <div className="bg-white p-4 sm:p-8 rounded-2xl shadow-lg border border-slate-200 text-center relative overflow-hidden">
-                            <h2 className="text-lg sm:text-2xl font-bold mb-2">构造句子 (Gap tuzish)</h2>
-                            <p className="text-sm sm:text-base text-slate-500 mb-6 sm:mb-8">尝试造句：<br/><strong>他跑得不快</strong> (Tasdiq, Inkor yoki Solishtirish)</p>
-                            
-                            {/* Mobile-friendly construction area */}
-                            <div className="min-h-[100px] sm:min-h-[140px] bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl flex flex-wrap items-center justify-center gap-2 sm:gap-3 p-3 sm:p-6 mb-6 sm:mb-8 transition-colors hover:border-blue-300">
-                            {practiceSentence.length === 0 ? (
-                                <div className="text-slate-400 flex flex-col items-center gap-2">
-                                <MousePointer2 size={24} className="opacity-50 sm:w-8 sm:h-8" />
-                                <span className="text-xs sm:text-base">点击下方词语开始造句<br/>(So'zlarni tanlang)</span>
-                                </div>
-                            ) : (
-                                practiceSentence.map((word, idx) => (
-                                <button 
-                                    key={word.uniqueId} 
-                                    onClick={() => removeFromPractice(word.uniqueId)}
-                                    className="animate-in fade-in zoom-in duration-200 active:scale-95 transition-transform"
-                                >
-                                    <div 
-                                    className="px-3 py-2 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl shadow-md border-b-4 text-white font-bold text-base sm:text-xl flex flex-col items-center min-w-[50px] sm:min-w-[70px]"
-                                    style={{backgroundColor: word.color, borderColor: 'rgba(0,0,0,0.2)'}}
-                                    >
-                                    {word.char}
-                                    <span className="text-[8px] sm:text-[10px] opacity-90 font-normal uppercase tracking-wider mt-0.5">{word.role}</span>
-                                    </div>
-                                </button>
-                                ))
-                            )}
-                            </div>
-
-                            <div className="flex justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
-                            <button 
-                                onClick={clearPractice}
-                                className="px-4 py-2 sm:px-6 sm:py-2.5 text-slate-500 bg-slate-50 hover:bg-slate-100 rounded-xl transition font-medium text-sm sm:text-base"
-                            >
-                                清除 (Tozalash)
-                            </button>
-                            <button 
-                                className="px-5 py-2 sm:px-8 sm:py-2.5 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold shadow-lg shadow-green-200 transition flex items-center gap-2 transform active:scale-95 text-sm sm:text-base"
-                                onClick={checkSentence}
-                            >
-                                <CheckCircle size={18} className="sm:w-5 sm:h-5" /> 检查 (Tekshirish)
-                            </button>
-                            </div>
-
-                            {/* Feedback Display Area */}
-                            {feedback && (
-                            <div className={`mb-6 sm:mb-8 p-3 sm:p-4 rounded-xl flex items-start gap-3 sm:gap-4 text-left animate-in fade-in slide-in-from-top-2 ${
-                                feedback.type === 'success' ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
-                            }`}>
-                                <div className={`mt-1 p-1.5 sm:p-2 rounded-full ${feedback.type === 'success' ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
-                                {feedback.type === 'success' ? <CheckCircle size={20} className="sm:w-6 sm:h-6" /> : <XCircle size={20} className="sm:w-6 sm:h-6" />}
-                                </div>
-                                <div>
-                                <h4 className={`font-bold text-sm sm:text-lg ${feedback.type === 'success' ? 'text-green-800' : 'text-red-800'}`}>
-                                    {feedback.msgCn}
-                                </h4>
-                                <p className={`text-xs sm:text-base ${feedback.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
-                                    {feedback.msgUz}
-                                </p>
-                                </div>
-                            </div>
-                            )}
-
-                            <div className="border-t border-slate-100 pt-6 sm:pt-8">
-                            <h3 className="text-xs sm:text-sm font-bold text-slate-400 uppercase mb-3 sm:mb-4 tracking-widest text-left">词库 (So'z banki)</h3>
-                            {/* Mobile optimized grid for words */}
-                            <div className="grid grid-cols-4 sm:flex sm:flex-wrap gap-2 sm:gap-3 justify-center">
-                                {practiceWords.map(word => (
-                                <button
-                                    key={word.id}
-                                    onClick={() => addToPractice(word)}
-                                    className="group relative px-2 py-2 sm:px-5 sm:py-3 bg-white border border-slate-200 rounded-lg sm:rounded-xl shadow-sm hover:shadow-md hover:border-blue-400 active:bg-blue-50 transition text-center sm:text-left min-w-0 sm:min-w-[90px]"
-                                >
-                                    {/* Dot only visible on larger screens or positioned differently */}
-                                    <div className="hidden sm:flex justify-between items-start mb-1">
-                                        <div className="w-2 h-2 rounded-full" style={{backgroundColor: word.color}}></div>
-                                    </div>
-                                    <div className="font-bold text-slate-800 text-lg sm:text-2xl group-hover:text-blue-600">{word.char}</div>
-                                    <div className="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">{word.pinyin}</div>
-                                    {/* Mobile dot indicator */}
-                                    <div className="sm:hidden w-1.5 h-1.5 rounded-full absolute top-1 right-1" style={{backgroundColor: word.color}}></div>
-                                </button>
-                                ))}
-                            </div>
-                            </div>
-                        </div>
-                    </div>
-                    )}
-                </main>
-                </div>
-            );
+        // SPEECH SYNTHESIS HELPER
+        function speakText(text, lang = 'zh-CN') {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = lang;
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
         }
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<ChineseGrammarApp />);
+        // TAB SWITCHER
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active', 'text-white'));
+            
+            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('active');
+        }
+
+        // FLASHCARD LOGIC
+        function updateFcCard() {
+            const item = activeVocabList[fcIndex];
+            document.getElementById('fc-hanzi').innerText = item.hanzi;
+            document.getElementById('fc-pinyin').innerText = item.pinyin;
+            document.getElementById('fc-pos').innerText = item.pos;
+            document.getElementById('fc-uzb').innerText = item.uzb;
+            document.getElementById('fc-rus').innerText = item.rus;
+            document.getElementById('fc-eng').innerText = item.eng;
+            document.getElementById('fc-counter').innerText = `${fcIndex + 1} / ${activeVocabList.length}`;
+
+            if (isFcFlipped) {
+                document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+                isFcFlipped = false;
+            }
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            isFcFlipped = !isFcFlipped;
+            if (isFcFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextFc() {
+            fcIndex = (fcIndex + 1) % activeVocabList.length;
+            updateFcCard();
+        }
+
+        function prevFc() {
+            fcIndex = (fcIndex - 1 + activeVocabList.length) % activeVocabList.length;
+            updateFcCard();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = activeVocabList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeVocabList[i], activeVocabList[j]] = [activeVocabList[j], activeVocabList[i]];
+            }
+            fcIndex = 0;
+            updateFcCard();
+        }
+
+        function speakCurrentFc() {
+            speakText(activeVocabList[fcIndex].hanzi);
+        }
+
+        // LUG'AT TESTI LOGIC (33 ITEMS)
+        function initVocabQuiz() {
+            vqQuestions = vocabList.map(item => {
+                const otherWords = vocabList.filter(w => w.id !== item.id);
+                const shuffledOthers = [...otherWords].sort(() => 0.5 - Math.random());
+                const distractors = shuffledOthers.slice(0, 3).map(w => w.uzb);
+                const options = [...distractors, item.uzb].sort(() => 0.5 - Math.random());
+                return {
+                    hanzi: item.hanzi,
+                    pinyin: item.pinyin,
+                    correctUzb: item.uzb,
+                    options: options
+                };
+            }).sort(() => 0.5 - Math.random());
+
+            vqCurrentIdx = 0;
+            vqScore = 0;
+            renderVocabQuestion();
+        }
+
+        function renderVocabQuestion() {
+            if (vqCurrentIdx >= vqQuestions.length) {
+                renderVocabQuizResult();
+                return;
+            }
+
+            const q = vqQuestions[vqCurrentIdx];
+            document.getElementById('vq-hanzi-stem').innerText = q.hanzi;
+            document.getElementById('vq-question-idx').innerText = `Savol ${vqCurrentIdx + 1} / ${vqQuestions.length}`;
+            document.getElementById('vq-score').innerText = `Ball: ${vqScore} / ${vqQuestions.length}`;
+            
+            const pct = Math.round((vqCurrentIdx / vqQuestions.length) * 100);
+            document.getElementById('vq-progress-bar').style.width = `${pct}%`;
+            document.getElementById('vq-percent').innerText = `${pct}%`;
+
+            const optsDiv = document.getElementById('vq-options');
+            optsDiv.innerHTML = '';
+            document.getElementById('vq-next-btn').classList.add('hidden');
+
+            q.options.forEach((optText, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl glass-card hover:bg-slate-700/80 border border-slate-700/70 transition flex items-center justify-between text-sm sm:text-base font-medium';
+                btn.onclick = () => checkVocabAnswer(btn, optText, q.correctUzb);
+                btn.innerHTML = `<span><strong class="text-amber-400 mr-2">${String.fromCharCode(65 + i)}.</strong> ${optText}</span>`;
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkVocabAnswer(selectedBtn, chosenText, correctText) {
+            const allBtns = document.getElementById('vq-options').children;
+            for (let b of allBtns) {
+                b.disabled = true;
+                b.classList.add('opacity-70');
+            }
+
+            if (chosenText === correctText) {
+                selectedBtn.classList.remove('glass-card', 'opacity-70');
+                selectedBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
+                vqScore++;
+            } else {
+                selectedBtn.classList.remove('glass-card', 'opacity-70');
+                selectedBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-400');
+                for (let b of allBtns) {
+                    if (b.innerText.includes(correctText)) {
+                        b.classList.remove('opacity-70');
+                        b.classList.add('bg-emerald-600/60', 'text-white');
+                    }
+                }
+            }
+
+            document.getElementById('vq-score').innerText = `Ball: ${vqScore} / ${vqQuestions.length}`;
+            document.getElementById('vq-next-btn').classList.remove('hidden');
+        }
+
+        function nextVocabQuestion() {
+            vqCurrentIdx++;
+            renderVocabQuestion();
+        }
+
+        function speakVocabStem() {
+            if (vqQuestions[vqCurrentIdx]) {
+                speakText(vqQuestions[vqCurrentIdx].hanzi);
+            }
+        }
+
+        function renderVocabQuizResult() {
+            const optsDiv = document.getElementById('vq-options');
+            document.getElementById('vq-hanzi-stem').innerText = "🎉";
+            document.getElementById('vq-next-btn').classList.add('hidden');
+            const pct = Math.round((vqScore / vqQuestions.length) * 100);
+            optsDiv.innerHTML = `
+                <div class="text-center py-6 space-y-4">
+                    <h3 class="text-2xl font-bold text-white">Test Yakunlandi!</h3>
+                    <p class="text-lg text-emerald-400 font-semibold">Natijangiz: ${vqScore} / ${vqQuestions.length} (${pct}%)</p>
+                    <button onclick="initVocabQuiz()" class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-medium transition shadow-lg">
+                        Qayta Boshlash 🔄
+                    </button>
+                </div>
+            `;
+        }
+
+        // MULOQOT (DIALOGUE) LOGIC
+        let currentDialogueId = 1;
+
+        function selectDialogue(id) {
+            currentDialogueId = id;
+            document.querySelectorAll('.dtab-btn').forEach((btn, idx) => {
+                if (idx + 1 === id) {
+                    btn.classList.add('bg-brand-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-slate-800', 'text-slate-300');
+                }
+            });
+
+            const data = dialoguesData[id];
+            document.getElementById('dialogue-title-cn').innerText = data.titleCn;
+            document.getElementById('dialogue-title-py').innerText = data.titlePy;
+
+            const container = document.getElementById('dialogue-lines-container');
+            container.innerHTML = '';
+
+            data.lines.forEach((line) => {
+                const lineBox = document.createElement('div');
+                lineBox.className = 'p-4 rounded-xl glass-card border border-slate-700/60 hover:border-brand-500/40 transition space-y-2';
+                lineBox.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="px-2.5 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded-lg border border-amber-500/20">
+                            ${line.speaker}
+                        </span>
+                        <button onclick="speakText('${line.cn.replace(/'/g, "\\'")}')" class="p-2 bg-slate-800 hover:bg-brand-600 text-brand-400 hover:text-white rounded-lg transition" title="Eshitish">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                        </button>
+                    </div>
+                    <div>
+                        <p class="text-xs text-amber-300 font-mono mb-0.5">${line.py}</p>
+                        <p class="text-base sm:text-lg font-bold text-white font-cn leading-relaxed">${line.cn}</p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 text-xs space-y-1">
+                        <p class="text-emerald-400 font-medium"><span class="text-slate-500">UZB:</span> ${line.uzb}</p>
+                        <p class="text-slate-300"><span class="text-slate-500">RUS:</span> ${line.rus}</p>
+                        <p class="text-slate-400"><span class="text-slate-500">ENG:</span> ${line.eng}</p>
+                    </div>
+                `;
+                container.appendChild(lineBox);
+            });
+        }
+
+        function readEntireDialogue() {
+            const lines = dialoguesData[currentDialogueId].lines.map(l => l.cn).join("。");
+            speakText(lines);
+        }
+
+        // GRAMMAR EXPLANATIONS RENDER
+        function renderGrammarCards() {
+            const container = document.getElementById('grammar-cards-container');
+            container.innerHTML = '';
+
+            grammarPoints.forEach((g) => {
+                const card = document.createElement('div');
+                card.className = 'p-6 rounded-xl glass-card border border-slate-700/70 space-y-4';
+                
+                let exHtml = g.examples.map(ex => `
+                    <div class="p-3.5 bg-slate-900/80 rounded-lg border border-slate-800 space-y-1.5 shadow-inner">
+                        <p class="text-xs text-amber-300 font-mono">${ex.py}</p>
+                        <div class="flex items-center justify-between">
+                            <p class="text-base font-bold text-white font-cn">${ex.cn}</p>
+                            <button onclick="speakText('${ex.cn.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-brand-400 p-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            </button>
+                        </div>
+                        <div class="pt-1 text-xs space-y-0.5">
+                            <p class="text-emerald-400"><span class="text-slate-500">UZB:</span> ${ex.uzb}</p>
+                            <p class="text-slate-300"><span class="text-slate-500">RUS:</span> ${ex.rus}</p>
+                            <p class="text-slate-400"><span class="text-slate-500">ENG:</span> ${ex.eng}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <h3 class="text-lg font-bold text-amber-400">${g.title}</h3>
+                    <div class="space-y-1.5 text-xs sm:text-sm text-slate-300 bg-slate-900/50 p-3.5 rounded-lg border border-slate-800">
+                        <p><strong class="text-emerald-400">O'zbekcha:</strong> ${g.ruleUzb}</p>
+                        <p><strong class="text-blue-400">Русский:</strong> ${g.ruleRus}</p>
+                        <p><strong class="text-purple-400">English:</strong> ${g.ruleEng}</p>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Misollar (Examples):</span>
+                        ${exHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // GRAMMAR QUIZ LOGIC
+        function initGrammarQuiz() {
+            gqCurrentIdx = 0;
+            gqScore = 0;
+            renderGrammarQuestion();
+        }
+
+        function renderGrammarQuestion() {
+            if (gqCurrentIdx >= grammarQuizData.length) {
+                renderGrammarQuizResult();
+                return;
+            }
+
+            const q = grammarQuizData[gqCurrentIdx];
+            document.getElementById('gq-stem').innerText = q.stem;
+            document.getElementById('gq-question-idx').innerText = `Savol ${gqCurrentIdx + 1} / ${grammarQuizData.length}`;
+            document.getElementById('gq-score').innerText = `Ball: ${gqScore} / ${grammarQuizData.length}`;
+
+            const pct = Math.round((gqCurrentIdx / grammarQuizData.length) * 100);
+            document.getElementById('gq-progress-bar').style.width = `${pct}%`;
+            document.getElementById('gq-percent').innerText = `${pct}%`;
+
+            const optsDiv = document.getElementById('gq-options');
+            optsDiv.innerHTML = '';
+            document.getElementById('gq-explanation').classList.add('hidden');
+            document.getElementById('gq-next-btn').classList.add('hidden');
+
+            q.options.forEach((optText, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl glass-card hover:bg-slate-700/80 border border-slate-700/70 transition text-sm sm:text-base font-medium font-cn';
+                btn.onclick = () => checkGrammarAnswer(btn, i, q.correct, q.exp);
+                btn.innerText = optText;
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkGrammarAnswer(selectedBtn, chosenIdx, correctIdx, expText) {
+            const allBtns = document.getElementById('gq-options').children;
+            for (let b of allBtns) {
+                b.disabled = true;
+                b.classList.add('opacity-70');
+            }
+
+            if (chosenIdx === correctIdx) {
+                selectedBtn.classList.remove('glass-card', 'opacity-70');
+                selectedBtn.classList.add('bg-emerald-600', 'text-white');
+                gqScore++;
+            } else {
+                selectedBtn.classList.remove('glass-card', 'opacity-70');
+                selectedBtn.classList.add('bg-rose-600', 'text-white');
+                allBtns[correctIdx].classList.remove('opacity-70');
+                allBtns[correctIdx].classList.add('bg-emerald-600/60', 'text-white');
+            }
+
+            const expDiv = document.getElementById('gq-explanation');
+            expDiv.innerText = `💡 解释: ${expText}`;
+            expDiv.classList.remove('hidden');
+
+            document.getElementById('gq-score').innerText = `Ball: ${gqScore} / ${grammarQuizData.length}`;
+            document.getElementById('gq-next-btn').classList.remove('hidden');
+        }
+
+        function nextGrammarQuestion() {
+            gqCurrentIdx++;
+            renderGrammarQuestion();
+        }
+
+        function renderGrammarQuizResult() {
+            const optsDiv = document.getElementById('gq-options');
+            document.getElementById('gq-stem').innerText = "🎉";
+            document.getElementById('gq-next-btn').classList.add('hidden');
+            const pct = Math.round((gqScore / grammarQuizData.length) * 100);
+            optsDiv.innerHTML = `
+                <div class="text-center py-6 space-y-4">
+                    <h3 class="text-2xl font-bold text-white">Grammatika Testi Yakunlandi!</h3>
+                    <p class="text-lg text-emerald-400 font-semibold">Natijangiz: ${gqScore} / ${grammarQuizData.length} (${pct}%)</p>
+                    <button onclick="initGrammarQuiz()" class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-medium transition shadow-lg">
+                        Qayta Boshlash 🔄
+                    </button>
+                </div>
+            `;
+        }
+
+        // FILL IN BLANKS LOGIC
+        function initFillBlanks() {
+            fbCurrentIdx = 0;
+            fbScore = 0;
+            renderFillBlankQuestion();
+        }
+
+        function renderFillBlankQuestion() {
+            if (fbCurrentIdx >= fillBlanksData.length) {
+                renderFillBlanksResult();
+                return;
+            }
+
+            const q = fillBlanksData[fbCurrentIdx];
+            document.getElementById('fb-stem-cn').innerText = q.stemCn;
+            document.getElementById('fb-stem-py').innerText = q.stemPy;
+            document.getElementById('fb-stem-uzb').innerText = q.stemUzb;
+
+            document.getElementById('fb-question-idx').innerText = `Savol ${fbCurrentIdx + 1} / ${fillBlanksData.length}`;
+            document.getElementById('fb-score').innerText = `Ball: ${fbScore} / ${fillBlanksData.length}`;
+
+            const pct = Math.round((fbCurrentIdx / fillBlanksData.length) * 100);
+            document.getElementById('fb-progress-bar').style.width = `${pct}%`;
+            document.getElementById('fb-percent').innerText = `${pct}%`;
+
+            const optsDiv = document.getElementById('fb-options');
+            optsDiv.innerHTML = '';
+            document.getElementById('fb-explanation').classList.add('hidden');
+            document.getElementById('fb-next-btn').classList.add('hidden');
+
+            const shuffledOpts = q.options.map((opt, idx) => ({ opt, isCorrect: idx === q.correct })).sort(() => 0.5 - Math.random());
+
+            shuffledOpts.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-center py-3.5 px-4 rounded-xl glass-card hover:bg-slate-700/80 border border-slate-700/70 transition font-cn text-lg font-bold text-white';
+                btn.onclick = () => checkFillBlankAnswer(btn, item.isCorrect, q.exp);
+                btn.innerText = item.opt;
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkFillBlankAnswer(selectedBtn, isCorrect, expText) {
+            const allBtns = document.getElementById('fb-options').children;
+            for (let b of allBtns) {
+                b.disabled = true;
+                b.classList.add('opacity-70');
+            }
+
+            if (isCorrect) {
+                selectedBtn.classList.remove('glass-card', 'opacity-70');
+                selectedBtn.classList.add('bg-emerald-600', 'text-white');
+                fbScore++;
+            } else {
+                selectedBtn.classList.remove('glass-card', 'opacity-70');
+                selectedBtn.classList.add('bg-rose-600', 'text-white');
+            }
+
+            const expDiv = document.getElementById('fb-explanation');
+            expDiv.innerText = `💡 To'g'ri javob ma'nosi: ${expText}`;
+            expDiv.classList.remove('hidden');
+
+            document.getElementById('fb-score').innerText = `Ball: ${fbScore} / ${fillBlanksData.length}`;
+            document.getElementById('fb-next-btn').classList.remove('hidden');
+        }
+
+        function nextFillBlankQuestion() {
+            fbCurrentIdx++;
+            renderFillBlankQuestion();
+        }
+
+        function renderFillBlanksResult() {
+            const optsDiv = document.getElementById('fb-options');
+            document.getElementById('fb-stem-cn').innerText = "🎉";
+            document.getElementById('fb-stem-py').innerText = "";
+            document.getElementById('fb-stem-uzb').innerText = "";
+            document.getElementById('fb-next-btn').classList.add('hidden');
+
+            const pct = Math.round((fbScore / fillBlanksData.length) * 100);
+            optsDiv.innerHTML = `
+                <div class="col-span-2 text-center py-6 space-y-4">
+                    <h3 class="text-2xl font-bold text-white">MASHQ YAKUNLANDI!</h3>
+                    <p class="text-lg text-emerald-400 font-semibold">Natijangiz: ${fbScore} / ${fillBlanksData.length} (${pct}%)</p>
+                    <button onclick="initFillBlanks()" class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white rounded-xl font-medium transition shadow-lg">
+                        Qayta Boshlash 🔄
+                    </button>
+                </div>
+            `;
+        }
+
+        // WINDOW LOAD
+        window.onload = function () {
+            updateFcCard();
+            initVocabQuiz();
+            selectDialogue(1);
+            renderGrammarCards();
+            initGrammarQuiz();
+            initFillBlanks();
+        };
     </script>
 </body>
 </html>
